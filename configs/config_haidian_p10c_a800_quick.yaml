@@ -1,0 +1,23 @@
+_base_: config_haidian_p10c_a800.yaml
+
+experiment:
+  name: quick_haidian_p10c_a800_0818
+  output_dir: /data/heyuhang/xuannv/outputs/quick_haidian_p10c_a800_0818
+
+data:
+  max_patches: 6
+  batch_size: 3
+  num_workers: 0
+
+model:
+  gradient_checkpointing: true
+
+training:
+  epochs: 1
+  max_steps_per_epoch: 1
+  gradient_accumulation_steps: 1
+  save_every: 1
+  eval_every: 1
+  full_eval_enabled: false
+  knn_eval_enabled: false
+  checkpoint_enabled: false
