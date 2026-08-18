@@ -11,6 +11,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
 
 def stretch_band(band: np.ndarray, low: float = 2, high: float = 98) -> np.ndarray:
     p_low = np.percentile(band, low)
@@ -114,8 +116,8 @@ def subsample_timeline(timeline: list, max_n: int = 8) -> list:
 
 def visualize_patch_multi_source(patch_id: str, output_png: Path):
     """生成单个 patch 的多源时间序列可视化图."""
-    base_dir = Path("/workspace/xuannv/data_raw/haidian/scenes") / patch_id
-    planet_dir = Path("/workspace/xuannv/data_raw/beijing/planetscene") / patch_id
+    base_dir = PROJECT_ROOT / "data_raw/haidian/scenes" / patch_id
+    planet_dir = PROJECT_ROOT / "data_raw/beijing/planetscene" / patch_id
 
     # 收集各 sensor 的时间线
     sensors = []
@@ -175,7 +177,7 @@ def visualize_patch_multi_source(patch_id: str, output_png: Path):
 
 
 def main():
-    viz_dir = Path("/workspace/xuannv/data_raw/beijing/viz_multi_source")
+    viz_dir = PROJECT_ROOT / "data_raw/beijing/viz_multi_source"
     viz_dir.mkdir(parents=True, exist_ok=True)
 
     patches = ["patch_000000", "patch_000030", "patch_000090", "patch_000180"]

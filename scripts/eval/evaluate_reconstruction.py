@@ -32,7 +32,8 @@ try:
 except ImportError:
     pass
 
-sys.path.insert(0, "/workspace/xuannv")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.config import load_config
 from src.models.model import AEFModel

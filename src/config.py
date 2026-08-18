@@ -1,6 +1,8 @@
 """配置系统 — YAML 驱动的数据类."""
 from __future__ import annotations
 
+import warnings
+
 import yaml
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -11,7 +13,7 @@ from typing import Any
 class ExperimentConfig:
     name: str = "aef_qwen_v1"
     seed: int = 42
-    output_dir: str = "/workspace/xuannv/outputs/aef_qwen_v1"
+    output_dir: str = "outputs/aef_qwen_v1"
 
 
 @dataclass
@@ -65,6 +67,9 @@ class DataConfig:
     # 跨时相掩码重建
     ct_mask_ratio: float = 0.0
     ct_mask_patch_size: int = 8
+    # 输入重建掩码
+    recon_mask_ratio: float = 0.75
+    recon_mask_patch_size: int = 16
     # Round 2: 跨时相重建配置
     cross_temporal: bool = False
     cross_temporal_prob: float = 0.0
@@ -155,6 +160,7 @@ class TrainingConfig:
     weight_decay: float = 0.01
     grad_clip_norm: float = 1.0
     teacher_dropout_rate: float = 0.1
+    teacher_momentum: float = 0.996
     student_frame_drop_rate: float = 0.4
     student_source_drop_rate: float = 0.3
     student_front_drop_prob: float = 0.2
@@ -322,15 +328,11 @@ def _merge_dict(base: dict, override: dict) -> dict:
 
 
 def load_config(path: str | Path) -> Config:
-    base_dir = Path(path).parent
-
     def _load_recursive(p: Path) -> dict:
-        with open(p, "r") as f:
-            raw = yaml.safe_load(f)
+        with open(p, "r", encoding="utf-8") as f:
+            raw = yaml.safe_load(f) or {}
         base_path = raw.pop("_base_", None)
         if base_path:
-            with open(p.parent / base_path, "r") as f:
-                base_raw = yaml.safe_load(f)
             raw = _merge_dict(_load_recursive(p.parent / base_path), raw)
         return raw
 
@@ -338,6 +340,9 @@ def load_config(path: str | Path) -> Config:
 
     cfg = Config()
     for section, values in raw.items():
+        if section == "pretrained":
+            cfg.pretrained = values
+            continue
         if not isinstance(values, dict):
             continue
         section_cls = {
@@ -349,6 +354,14 @@ def load_config(path: str | Path) -> Config:
         }.get(section)
         if section_cls:
             known = {f.name for f in section_cls.__dataclass_fields__.values()}
+            unknown = sorted(set(values) - known)
+            if unknown:
+                warnings.warn(
+                    f"配置 {path} 的 {section} 区块包含未识别字段，已忽略: "
+                    f"{', '.join(unknown)}",
+                    UserWarning,
+                    stacklevel=2,
+                )
             filtered = {k: v for k, v in values.items() if k in known}
             setattr(cfg, section, section_cls(**filtered))
     return cfg

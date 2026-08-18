@@ -7,7 +7,10 @@ from __future__ import annotations
 
 import argparse
 import sys
-sys.path.insert(0, "/workspace/xuannv")
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
 
 import torch
 import torch_npu
@@ -19,7 +22,7 @@ from src.training.loops import compute_recon_loss
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default="configs/xuannv_v12_clean.yaml")
+    parser.add_argument("--config", default="configs/config_multires_v1_quick.yaml")
     args = parser.parse_args()
 
     print("=" * 60)

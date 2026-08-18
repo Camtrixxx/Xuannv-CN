@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import os
 import sys
+from pathlib import Path
 
-_PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
-if _PROJECT_ROOT not in sys.path:
-    sys.path.insert(0, _PROJECT_ROOT)
+_PROJECT_ROOT = Path(__file__).resolve().parents[3]
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
 
 import numpy as np
 import torch
@@ -162,7 +163,7 @@ def main():
         enable_text_align=False,
     ).to(device)
 
-    ckpt_path = "/workspace/xuannv/aef_reference/outputs/aef_distill_seed42/step_000500_seed42.pt"
+    ckpt_path = _PROJECT_ROOT / "aef_reference/outputs/aef_distill_seed42/step_000500_seed42.pt"
     ckpt = torch.load(ckpt_path, map_location="cpu")
     state_dict = ckpt["model_state_dict"]
     state_dict = {
@@ -175,9 +176,9 @@ def main():
 
     # 数据集
     dataset = HaidianAEFDataset(
-        data_root="/workspace/xuannv/data_raw/haidian/scenes",
-        planet_root="/workspace/xuannv/data_raw/beijing/planetscene",
-        stats_dir="/workspace/xuannv/statistics/haidian",
+        data_root=str(_PROJECT_ROOT / "data_raw/haidian/scenes"),
+        planet_root=str(_PROJECT_ROOT / "data_raw/beijing/planetscene"),
+        stats_dir=str(_PROJECT_ROOT / "statistics/haidian"),
         image_size=128,
         source_names=["s1", "s2", "landsat"],
         split="val",
@@ -195,7 +196,7 @@ def main():
 
     out = {k: v.detach() if isinstance(v, torch.Tensor) else v for k, v in out.items()}
 
-    viz_dir = "/workspace/xuannv/aef_reference/outputs/aef_distill_seed42/test_viz"
+    viz_dir = _PROJECT_ROOT / "aef_reference/outputs/aef_distill_seed42/test_viz"
     os.makedirs(viz_dir, exist_ok=True)
 
     # 1. 原始输入数据

@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import os
 import sys
+from pathlib import Path
 
-_PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
-if _PROJECT_ROOT not in sys.path:
-    sys.path.insert(0, _PROJECT_ROOT)
+_PROJECT_ROOT = Path(__file__).resolve().parents[3]
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
 
 import numpy as np
 import torch
@@ -161,7 +162,7 @@ def main():
     model.eval()
     print("[VizPreview] 5-source model initialized (random weights)")
 
-    viz_dir = "/workspace/xuannv/aef_reference/outputs/viz_preview"
+    viz_dir = _PROJECT_ROOT / "aef_reference/outputs/viz_preview"
     os.makedirs(viz_dir, exist_ok=True)
 
     target_patches = {"patch_000036", "patch_000069", "patch_000091", "patch_000120", "patch_000150"}
@@ -169,9 +170,9 @@ def main():
 
     for split in ["val", "train"]:
         dataset = HaidianAEFDataset(
-            data_root="/workspace/xuannv/data_raw/haidian/scenes",
-            planet_root="/workspace/xuannv/data_raw/beijing/planetscene",
-            stats_dir="/workspace/xuannv/statistics/haidian",
+            data_root=str(_PROJECT_ROOT / "data_raw/haidian/scenes"),
+            planet_root=str(_PROJECT_ROOT / "data_raw/beijing/planetscene"),
+            stats_dir=str(_PROJECT_ROOT / "statistics/haidian"),
             image_size=128,
             source_names=["s1", "s2", "tianyi_sar", "landsat", "planet", "dem", "worldcover", "dynamic_world", "jrc_water"],
             split=split,

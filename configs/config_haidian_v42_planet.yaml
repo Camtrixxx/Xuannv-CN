@@ -12,12 +12,12 @@
 experiment:
   name: exp_v42_haidian_planet_0616
   seed: 42
-  output_dir: /workspace/xuannv/outputs/exp_v42_haidian_planet_0616
+  output_dir: outputs/exp_v42_haidian_planet_0616
 
 data:
   dataset_type: harbin_patches
   manifest_path: /workspace/xuannv/data_raw/haidian/scenes
-  stats_dir: /workspace/xuannv/statistics/haidian
+  stats_dir: statistics/haidian
   batch_size: 2
   num_workers: 0
   image_size: 128
@@ -187,9 +187,6 @@ training:
   pixel_change_supervision_weight: 0.0
   change_consistency_weight: 0.0
   text_contrastive_weight: 0.0
-  vicreg_weight: 0.0
-  dino_weight: 0.0
-  koleo_weight: 0.0
   pixel_temporal_info_nce_weight: 0.0
   l2_temporal_weight: 0.0
   ct_reconstruction_weight: 0.0
@@ -225,7 +222,6 @@ training:
   early_stop_patience: 100
 
   decoder_cond_dropout: 0.6
-  temporal_magnitude_temperature: 0.1
   temporal_use_spatial_weight: true
 
 evaluation:

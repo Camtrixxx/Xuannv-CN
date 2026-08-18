@@ -22,6 +22,9 @@
 
 set -euo pipefail
 
+PROJECT_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$PROJECT_ROOT"
+
 # ── 默认值 ───────────────────────────────────────────────────────────────────
 CONFIG="configs/config.yaml"
 CHECKPOINT=""
@@ -53,6 +56,14 @@ if [[ -z "$CHECKPOINT" ]]; then
   echo "[错误] 必须指定 --checkpoint"
   exit 1
 fi
+
+if ! command -v npu-smi >/dev/null 2>&1; then
+  echo "[错误] 未找到 npu-smi，请确认 Ascend 运行环境。"
+  exit 1
+fi
+
+echo "NPU 当前占用情况："
+npu-smi info
 
 # 默认输出目录：checkpoint 所在目录的 eval/ 子目录
 if [[ -z "$OUTPUT_DIR" ]]; then

@@ -7,12 +7,12 @@
 experiment:
   name: exp_multires_v1_0612
   seed: 42
-  output_dir: /workspace/xuannv/outputs/exp_multires_v1_0612
+  output_dir: outputs/exp_multires_v1_0612
 
 data:
   dataset_type: harbin_patches
   manifest_path: /workspace/xuannv/data_raw/haidian/scenes
-  stats_dir: /workspace/xuannv/statistics/haidian
+  stats_dir: statistics/haidian
   batch_size: 1
   num_workers: 0
   image_size: 128
@@ -79,9 +79,8 @@ data:
 
   filter_2025_monthly: false
 
-  aef_embed_dir: /workspace/xuannv/data_raw/haidian/aef_embeddings/haidian_2025_patches
+  aef_embed_dir: data_raw/haidian/aef_embeddings/haidian_2025_patches
   use_dual_teacher: false
-  teacher_embed_dir: null
   olmoearth_tokens_root: null
 
 model:
@@ -171,9 +170,6 @@ training:
   change_consistency_weight: 0.0
   memory_bank_size: 512
   text_contrastive_weight: 0.0
-  vicreg_weight: 0.0
-  dino_weight: 0.0
-  koleo_weight: 0.0
   pixel_temporal_info_nce_weight: 0.0
   l2_temporal_weight: 0.0
   ct_reconstruction_weight: 0.0
@@ -211,7 +207,6 @@ training:
   curriculum_epochs: 0
 
   decoder_cond_dropout: 0.6
-  temporal_magnitude_temperature: 0.1
   temporal_use_spatial_weight: true
 
 evaluation:

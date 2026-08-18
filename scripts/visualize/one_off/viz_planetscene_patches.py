@@ -8,6 +8,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
 
 def stretch_band(band: np.ndarray, low: float = 2, high: float = 98) -> np.ndarray:
     """按分位数拉伸单波段到 0-255."""
@@ -61,8 +63,8 @@ def visualize_patch_all_dates(patch_dir: Path, out_png: Path) -> None:
 
 
 def main():
-    planetscene_dir = Path("/workspace/xuannv/data_raw/beijing/planetscene")
-    viz_dir = Path("/workspace/xuannv/data_raw/beijing/viz")
+    planetscene_dir = PROJECT_ROOT / "data_raw/beijing/planetscene"
+    viz_dir = PROJECT_ROOT / "data_raw/beijing/viz"
     viz_dir.mkdir(parents=True, exist_ok=True)
 
     # 选择更多 patch：前几个 + 均匀分布

@@ -12,6 +12,8 @@ from rasterio.merge import merge
 from rasterio.windows import from_bounds
 from rasterio.transform import from_bounds as transform_from_bounds
 
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
 
 def load_patches_meta(meta_path: Path) -> tuple[list[dict], str]:
     """加载 patch 元数据."""
@@ -212,10 +214,10 @@ def visualize_patch(patch_dir: Path, out_png: Path) -> None:
 
 
 def main():
-    meta_path = Path("/workspace/xuannv/tools/patches_meta.json")
-    raw_dir = Path("/workspace/xuannv/data_raw/beijing/planetscene_raw/PSScene")
-    output_dir = Path("/workspace/xuannv/data_raw/beijing/planetscene")
-    viz_dir = Path("/workspace/xuannv/data_raw/beijing/viz")
+    meta_path = PROJECT_ROOT / "tools/patches_meta.json"
+    raw_dir = PROJECT_ROOT / "data_raw/beijing/planetscene_raw/PSScene"
+    output_dir = PROJECT_ROOT / "data_raw/beijing/planetscene"
+    viz_dir = PROJECT_ROOT / "data_raw/beijing/viz"
 
     output_dir.mkdir(parents=True, exist_ok=True)
     viz_dir.mkdir(parents=True, exist_ok=True)

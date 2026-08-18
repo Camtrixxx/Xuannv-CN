@@ -2,7 +2,7 @@
 """DDP 训练入口.
 
 用法:
-    cd /workspace/xuannv
+    cd <project_root>
     torchrun --nproc_per_node=8 \
         scripts/train/train.py --config configs/config.yaml \
         --save-every 20
@@ -22,7 +22,8 @@ import random
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/workspace/xuannv")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
 
 import numpy as np
 import torch
@@ -246,19 +247,29 @@ def main():
                 trainer.save_checkpoint(epoch + 1, losses)
                 eval_json_path = Path(cfg.experiment.output_dir) / f"eval_epoch_{epoch + 1}.json"
                 eval_script = Path(__file__).parent.parent / "eval" / "run_periodic_eval.py"
-                cmd = (
-                    f"cd /workspace/xuannv && "
-                    f"{sys.executable} {eval_script} "
-                    f"--config {args.config} "
-                    f"--checkpoint {ckpt_path} "
-                    f"--output {eval_json_path} "
-                    f"--device npu:{local_rank} "
-                    f"--skip-cd"
-                )
+                cmd = [
+                    sys.executable,
+                    str(eval_script),
+                    "--config",
+                    str(Path(args.config).resolve()),
+                    "--checkpoint",
+                    str(ckpt_path.resolve()),
+                    "--output",
+                    str(eval_json_path.resolve()),
+                    "--device",
+                    f"npu:{local_rank}",
+                    "--skip-cd",
+                ]
                 logger.Print(f"  [FullEval] Running downstream evaluation for epoch {epoch + 1}...")
                 import subprocess
                 try:
-                    result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=7200)
+                    result = subprocess.run(
+                        cmd,
+                        cwd=PROJECT_ROOT,
+                        capture_output=True,
+                        text=True,
+                        timeout=7200,
+                    )
                 except subprocess.TimeoutExpired:
                     logger.Print(f"  [FullEval] Timeout after 7200s, skipping")
                     result = None
@@ -281,18 +292,29 @@ def main():
                 recon_eval_script = Path(__file__).parent.parent / "eval" / "evaluate_reconstruction.py"
                 if recon_eval_script.exists():
                     recon_json_path = Path(cfg.experiment.output_dir) / f"recon_epoch_{epoch + 1}.json"
-                    recon_cmd = (
-                        f"cd /workspace/xuannv && "
-                        f"{sys.executable} {recon_eval_script} "
-                        f"--config {args.config} "
-                        f"--checkpoint {ckpt_path} "
-                        f"--output {recon_json_path} "
-                        f"--device npu:{local_rank} "
-                        f"--num-samples 30"
-                    )
+                    recon_cmd = [
+                        sys.executable,
+                        str(recon_eval_script),
+                        "--config",
+                        str(Path(args.config).resolve()),
+                        "--checkpoint",
+                        str(ckpt_path.resolve()),
+                        "--output",
+                        str(recon_json_path.resolve()),
+                        "--device",
+                        f"npu:{local_rank}",
+                        "--num-samples",
+                        "30",
+                    ]
                     logger.Print(f"  [ReconEval] Running reconstruction evaluation for epoch {epoch + 1}...")
                     try:
-                        recon_result = subprocess.run(recon_cmd, shell=True, capture_output=True, text=True, timeout=3600)
+                        recon_result = subprocess.run(
+                            recon_cmd,
+                            cwd=PROJECT_ROOT,
+                            capture_output=True,
+                            text=True,
+                            timeout=3600,
+                        )
                         if recon_result is not None and recon_result.returncode == 0:
                             with open(recon_json_path) as f:
                                 recon_res = json.load(f)
