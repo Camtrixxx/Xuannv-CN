@@ -21,6 +21,7 @@ class DataConfig:
     dataset_type: str = "harbin_patches"
     manifest_path: str = ""
     stats_dir: str = ""
+    data_root: str = ""
     batch_size: int = 2
     num_workers: int = 4
     image_size: int = 128
@@ -95,6 +96,8 @@ class DataConfig:
     })
     # 可显式覆盖每源输出 shape；None 时按 patch_size_m / source_gsd 自动计算
     source_image_sizes: dict | None = None
+    months: list[str] = field(default_factory=list)
+    supervised_label_roots: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -165,6 +168,12 @@ class TrainingConfig:
     student_source_drop_rate: float = 0.3
     student_front_drop_prob: float = 0.2
     student_back_drop_prob: float = 0.2
+    source_dropout_probs: dict[str, float] = field(default_factory=dict)
+    month_dropout_prob: float = 0.0
+    max_months_per_sample: int = 0
+    spatial_block_prob: float = 0.0
+    spatial_block_size: int = 16
+    spatial_block_ratio: float = 0.0
     # 损失权重
     reconstruction_weight: float = 1.0
     source_recon_weights: list = None  # 源特定重建权重
@@ -174,6 +183,13 @@ class TrainingConfig:
     consistency_weight: float = 0.15
     classification_weight: float = 0.05
     semantic_seg_weight: float = 0.0
+    semantic_seg_warmup_epochs: int = 0
+    semantic_seg_loss_type: str = "categorical"
+    semantic_seg_task_weights: dict[str, float] = field(default_factory=dict)
+    semantic_seg_pos_weights: dict[str, float] = field(default_factory=dict)
+    semantic_seg_hard_negative_ratio: float = 0.0
+    semantic_seg_hard_negative_weight: float = 0.0
+    semantic_seg_hard_negative_warmup_epochs: int = 0
     coding_rate_weight: float = 0.0
     text_contrastive_weight: float = 0.0
     # 反坍缩四件套
@@ -228,6 +244,7 @@ class TrainingConfig:
     change_consistency_threshold: float = 0.1
     # 预归一化 uniformity
     pre_norm_uniform_weight: float = 3.0
+    uniformity_warmup_epochs: int = 0
     encoder_uniform_weight: float = 2.0
     # V13 实验变体开关
     use_spatial_uniformity: bool = False
@@ -262,6 +279,9 @@ class TrainingConfig:
     best_balanced_uniform_max: float = 0.3
     early_stop_patience: int = 150
     eval_every: int = 10  # 每隔多少 epoch 跑一次 kNN 下游探针评估
+    full_eval_enabled: bool = True
+    knn_eval_enabled: bool = True
+    checkpoint_enabled: bool = True
     save_every: int = 50
     checkpoint_interval: int = 20
     # VICReg + KoLeo
@@ -299,6 +319,10 @@ class TrainingConfig:
     curriculum_epochs: int = 0
     curriculum_start_weight: float = 0.3
     curriculum_end_weight: float = 1.0
+    amp: bool = True
+    amp_dtype: str = "bfloat16"
+    use_bf16: bool = True
+    find_unused_parameters: bool = True
 
 
 @dataclass
