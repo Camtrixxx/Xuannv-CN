@@ -27,7 +27,6 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 import numpy as np
 import torch
-import torch_npu
 import torch.distributed as dist
 import time
 
@@ -36,6 +35,7 @@ torch.set_num_threads(4)
 from src.config import load_config
 from src.data.builder import build_dataloader
 from src.training.trainer import DDPv13Trainer
+from src.utils.device import distributed_backend, resolve_device_type, set_device
 
 
 def parse_args():
@@ -45,6 +45,12 @@ def parse_args():
     parser.add_argument("--soft-restart", type=str, default=None, help="软重启: 从旧 checkpoint 加载 encoder，重置其余")
     parser.add_argument("--epochs", type=int, default=None, help="覆盖配置中的训练轮数")
     parser.add_argument("--save-every", type=int, default=None, help="每隔多少 epoch 保存检查点")
+    parser.add_argument(
+        "--device-backend",
+        choices=("auto", "cuda", "npu", "cpu"),
+        default="auto",
+        help="训练设备后端，默认自动识别",
+    )
     parser.add_argument("--local-rank", type=int, default=0)
     return parser.parse_args()
 
@@ -74,17 +80,18 @@ def main():
     args = parse_args()
 
     # DDP 初始化
-    if not dist.is_initialized():
-        dist.init_process_group(backend="hccl")
+    device_type = resolve_device_type(args.device_backend)
     local_rank = int(os.environ.get("LOCAL_RANK", args.local_rank))
-    torch.npu.set_device(local_rank)
+    device = set_device(device_type, local_rank)
+    if not dist.is_initialized():
+        dist.init_process_group(backend=distributed_backend(device_type))
     global_rank = dist.get_rank()
     world_size = dist.get_world_size()
 
     cfg = load_config(args.config)
     # 时间戳由 rank 0 生成后广播，确保所有 rank 使用同一文件名
     from datetime import datetime
-    ts_tensor = torch.zeros(15, dtype=torch.uint8, device=f"npu:{local_rank}")
+    ts_tensor = torch.zeros(15, dtype=torch.uint8, device=device)
     if global_rank == 0:
         ts_str = datetime.now().strftime("%Y%m%d_%H%M%S")
         for i, c in enumerate(ts_str):
@@ -105,12 +112,14 @@ def main():
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    if torch.npu.is_available():
+    if device_type == "npu":
         torch.npu.manual_seed_all(seed)
+    elif device_type == "cuda":
+        torch.cuda.manual_seed_all(seed)
 
     if global_rank == 0:
         logger.Print("=" * 70)
-        logger.Print(f"  DDP V12 训练  [8×NPU]  —  {cfg.experiment.name}")
+        logger.Print(f"  DDP 训练  [{world_size}×{device_type.upper()}]  —  {cfg.experiment.name}")
         logger.Print(f"  World size: {world_size}  |  Rank: {global_rank}")
         logger.Print("=" * 70)
         logger.Print(f"  Config: {args.config}")
@@ -157,7 +166,12 @@ def main():
         logger.Print("=" * 70)
 
     # Trainer（传入同一 ts，确保 step 日志与启动日志写入同一文件）
-    trainer = DDPv13Trainer(cfg, local_rank=local_rank, log_ts=ts)
+    trainer = DDPv13Trainer(
+        cfg,
+        local_rank=local_rank,
+        log_ts=ts,
+        device_type=device_type,
+    )
 
     start_epoch = 0
     if args.soft_restart:
@@ -213,14 +227,16 @@ def main():
             )
 
         # 定期保存断点（覆盖式 epoch_last.pt + 普通 epoch_{epoch}.pt，含 optimizer，用于 OOM 后续训）
-        if (epoch + 1) % save_every == 0:
+        if getattr(cfg.training, "checkpoint_enabled", True) and (epoch + 1) % save_every == 0:
             trainer.save_checkpoint(epoch + 1, losses, tag="last")
             # 同时保存普通 checkpoint，保留最近 3 个（由 trainer.save_checkpoint 自动清理）
             trainer.save_checkpoint(epoch + 1, losses)
 
         # ★ 下游探针评估（kNN: global embedding -> WorldCover 众数类别）
         #   每次评估后存 best 权重，按 mIoU 仅保留最优 3 个
-        do_eval = ((epoch + 1) % eval_every == 0) or (epoch + 1 == total_epochs)
+        do_eval = getattr(cfg.training, "knn_eval_enabled", True) and (
+            ((epoch + 1) % eval_every == 0) or (epoch + 1 == total_epochs)
+        )
         if do_eval:
             metrics = trainer.evaluate_knn(dataloader, max_batches=64)  # 限制评估样本量(~256 patch)
             if dist.is_initialized():
@@ -230,7 +246,8 @@ def main():
                     f"  [Eval] epoch {epoch + 1}: kNN acc={metrics['acc']:.4f} "
                     f"mIoU={metrics['miou']:.4f}"
                 )
-                trainer.save_checkpoint(epoch + 1, losses, miou=metrics["miou"])
+                if getattr(cfg.training, "checkpoint_enabled", True):
+                    trainer.save_checkpoint(epoch + 1, losses, miou=metrics["miou"])
                 if metrics["miou"] > best_miou:
                     best_miou = metrics["miou"]
                     logger.Print(
@@ -239,7 +256,9 @@ def main():
 
         # ★ 完整下游任务评估（每 eval_every epoch 运行）
         #   包括: kNN 语义分割 mIoU + 变化检测 AUC
-        do_full_eval = ((epoch + 1) % eval_every == 0) or (epoch + 1 == total_epochs)
+        do_full_eval = getattr(cfg.training, "full_eval_enabled", True) and (
+            ((epoch + 1) % eval_every == 0) or (epoch + 1 == total_epochs)
+        )
         if do_full_eval:
             ckpt_path = Path(cfg.experiment.output_dir) / f"epoch_{epoch + 1}.pt"
             if global_rank == 0:
@@ -257,7 +276,7 @@ def main():
                     "--output",
                     str(eval_json_path.resolve()),
                     "--device",
-                    f"npu:{local_rank}",
+                    str(device),
                     "--skip-cd",
                 ]
                 logger.Print(f"  [FullEval] Running downstream evaluation for epoch {epoch + 1}...")
@@ -302,7 +321,7 @@ def main():
                         "--output",
                         str(recon_json_path.resolve()),
                         "--device",
-                        f"npu:{local_rank}",
+                        str(device),
                         "--num-samples",
                         "30",
                     ]

@@ -12,7 +12,6 @@ import math
 from pathlib import Path
 
 import torch
-import torch_npu
 import torch.nn as nn
 import torch.nn.functional as F
 import torch.distributed as dist
@@ -44,6 +43,7 @@ from src.training.losses import (
 )
 from src.training.memory_bank import EmbeddingMemoryBank
 from src.training.optimizer import build_optimizer, build_scheduler, get_cosine_lr
+from src.utils.device import empty_cache, set_device
 
 
 # ---------------------------------------------------------------------------
@@ -61,6 +61,12 @@ def _build_student_view(
     source_drop_rate: float,
     front_drop_prob: float,
     back_drop_prob: float,
+    source_drop_probs: list[float] | None = None,
+    month_drop_prob: float = 0.0,
+    max_months_per_sample: int = 0,
+    spatial_block_prob: float = 0.0,
+    spatial_block_size: int = 16,
+    spatial_block_ratio: float = 0.0,
 ) -> tuple[torch.Tensor | list[torch.Tensor], torch.Tensor, torch.Tensor, dict[str, float]]:
     """构建 Student 的扰动输入视图 — 对齐 AEF 原文 S2.2.5.
 
@@ -82,16 +88,20 @@ def _build_student_view(
     device = input_mask.device
 
     # Stage 1: 源级别 drop (AEF: S2 永不 drop, S1/Landsat 30%)
-    if source_drop_rate > 0:
-        drop = torch.rand(B, S, device=device) < source_drop_rate
-        drop[:, 0] = False  # S2 永不 drop
+    if source_drop_probs is not None or source_drop_rate > 0:
+        if source_drop_probs is not None:
+            probabilities = torch.tensor(source_drop_probs, device=device).view(1, S)
+            drop = torch.rand(B, S, device=device) < probabilities
+        else:
+            drop = torch.rand(B, S, device=device) < source_drop_rate
+            drop[:, 0] = False  # 旧配置保持 S2 永不 drop
         input_mask = input_mask & ~drop
         stats["source_drop_ratio"] = float((~input_mask).float().mean().item())
         all_false = ~input_mask.any(dim=1)
         input_mask[all_false, 0] = True
 
     # Stage 2: 三种策略选一种
-    strat = torch.randint(0, 3, (1,)).item()
+    strat = torch.randint(0, 3, (1,)).item() if drop_rate > 0 else -1
 
     if strat == 0:
         # 向量化：每源独立 drop 概率
@@ -144,24 +154,67 @@ def _build_student_view(
         stats["front_cut_ratio"] = float(do_front.float().mean().item())
         stats["back_cut_ratio"] = float(do_back.float().mean().item())
 
+    # P10C：以样本为单位将可见月份限制到配置上限。
+    if month_drop_prob > 0 and max_months_per_sample > 0 and T > max_months_per_sample:
+        for batch_index in range(B):
+            if torch.rand((), device=device) >= month_drop_prob:
+                continue
+            keep_months = torch.randperm(T, device=device)[:max_months_per_sample]
+            keep = torch.zeros(T, dtype=torch.bool, device=device)
+            keep[keep_months] = True
+            frame_mask[batch_index] &= keep[None, :]
+            if not frame_mask[batch_index].any():
+                fallback = source_frame_mask[batch_index] & keep[None, :]
+                if fallback.any():
+                    frame_mask[batch_index] = fallback
+
+    # P10C：在各源原生分辨率上应用块状遮挡。
+    if spatial_block_prob > 0 and spatial_block_ratio > 0:
+        frame_list = frames if is_list else [frames[:, source_index] for source_index in range(S)]
+        for source_index, source_tensor in enumerate(frame_list):
+            _, _, _, height, width = source_tensor.shape
+            grid_h = max(1, math.ceil(height / spatial_block_size))
+            grid_w = max(1, math.ceil(width / spatial_block_size))
+            apply_mask = torch.rand(B, T, 1, 1, device=device) < spatial_block_prob
+            block_mask = torch.rand(B, T, grid_h, grid_w, device=device) < spatial_block_ratio
+            block_mask = block_mask & apply_mask
+            pixel_mask = F.interpolate(
+                block_mask.float().reshape(B * T, 1, grid_h, grid_w),
+                size=(height, width),
+                mode="nearest",
+            ).reshape(B, T, 1, height, width).bool()
+            source_tensor.masked_fill_(pixel_mask, 0.0)
+            if not is_list:
+                frames[:, source_index] = source_tensor
+
     return frames, frame_mask, input_mask, stats
 
 
 class DDPv13Trainer:
     """DDP 训练器 — Teacher-Student + 反坍缩损失体系."""
 
-    def __init__(self, cfg: Config, local_rank: int = 0, log_ts: str | None = None) -> None:
+    def __init__(
+        self,
+        cfg: Config,
+        local_rank: int = 0,
+        log_ts: str | None = None,
+        device_type: str = "npu",
+    ) -> None:
         self.cfg = cfg
         self.local_rank = local_rank
-        self.device = torch.device(f"npu:{local_rank}")
+        self.device_type = device_type
+        self.device = set_device(device_type, local_rank)
         self.world_size = dist.get_world_size() if dist.is_initialized() else 1
         self.global_rank = dist.get_rank() if dist.is_initialized() else 0
 
         # Student 模型
         self.model = AEFModel(cfg).to(self.device)
         find_unused = getattr(cfg.training, 'find_unused_parameters', True)
+        ddp_device_ids = [local_rank] if device_type in {"cuda", "npu"} else None
         self.model = DistributedDataParallel(
-            self.model, device_ids=[local_rank], find_unused_parameters=find_unused
+            self.model,
+            device_ids=ddp_device_ids,
+            find_unused_parameters=find_unused,
         )
 
         # EMA Teacher
@@ -175,15 +228,22 @@ class DDPv13Trainer:
         self.optimizer = build_optimizer(self.model.module, cfg)
         self.scheduler = build_scheduler(self.optimizer, cfg)
 
-        # GradScaler — V42: 支持 bf16 混合精度加速
-        use_bf16 = getattr(cfg.training, 'use_bf16', True)
-        if use_bf16:
-            from torch.npu.amp import GradScaler
-            self.scaler = GradScaler()
-            if self.global_rank == 0:
-                print("[Trainer] BF16 mixed precision enabled (GradScaler)")
-        else:
-            self.scaler = None
+        # A800/910B 均原生支持 BF16；仅 FP16 需要 GradScaler。
+        self.amp_enabled = bool(
+            getattr(cfg.training, "amp", getattr(cfg.training, "use_bf16", True))
+        ) and device_type in {"cuda", "npu"}
+        amp_dtype_name = getattr(cfg.training, "amp_dtype", "bfloat16")
+        self.amp_dtype = torch.float16 if amp_dtype_name == "float16" else torch.bfloat16
+        self.scaler = None
+        if self.amp_enabled and self.amp_dtype == torch.float16:
+            if device_type == "cuda":
+                self.scaler = torch.amp.GradScaler("cuda")
+            elif device_type == "npu":
+                from torch.npu.amp import GradScaler
+
+                self.scaler = GradScaler()
+        if self.global_rank == 0 and self.amp_enabled:
+            print(f"[Trainer] {self.amp_dtype} mixed precision enabled on {device_type}")
 
         # 输出目录
         self.output_dir = Path(cfg.experiment.output_dir)
@@ -301,6 +361,10 @@ class DDPv13Trainer:
             olmo_spatial_w = getattr(t, 'olmoearth_spatial_distill_weight', 0.0)
             olmo_global_w = getattr(t, 'olmoearth_global_distill_weight', 0.0)
 
+        uniformity_warmup = getattr(t, "uniformity_warmup_epochs", 0)
+        if uniformity_warmup > 0:
+            pre_norm_uniform_w *= min(1.0, (epoch + 1) / uniformity_warmup)
+
         consist_w = getattr(t, 'consistency_weight', 0.0)
         temporal_w = getattr(t, 'temporal_contrastive_weight', 0.0)
         temporal_gap_aware_w = getattr(t, 'temporal_gap_aware_weight', 0.0)
@@ -337,8 +401,11 @@ class DDPv13Trainer:
                     pg["lr"] = lr
 
             t1 = time.time()
-            use_bf16 = getattr(self.cfg.training, 'use_bf16', True)
-            with torch.autocast(device_type="npu", dtype=torch.bfloat16, enabled=use_bf16):
+            with torch.autocast(
+                device_type=self.device_type,
+                dtype=self.amp_dtype,
+                enabled=self.amp_enabled,
+            ):
                 # Teacher forward (条件执行: 只有需要时才做)
                 has_dual = all(k in batch for k in ['valid_start_w1', 'valid_end_w1', 'valid_start_w2', 'valid_end_w2'])
                 teacher_out = None
@@ -346,8 +413,8 @@ class DDPv13Trainer:
                     # V13: empty cache before teacher forward to avoid OOM
                     # ★ FIX: 每 step 调用 empty_cache 导致严重性能下降和内存碎片化
                     # 改为每 100 step 调用一次
-                    if hasattr(torch.npu, 'empty_cache') and step % 100 == 0:
-                        torch.npu.empty_cache()
+                    if step % 100 == 0:
+                        empty_cache(self.device_type)
                     with torch.no_grad():
                         teacher_out = self.teacher(
                             source_frames=batch["source_frames"],
@@ -379,6 +446,15 @@ class DDPv13Trainer:
                     source_drop_rate=getattr(t, 'student_source_drop_rate', 0.3),
                     front_drop_prob=getattr(t, 'student_front_drop_prob', 0.15),
                     back_drop_prob=getattr(t, 'student_back_drop_prob', 0.15),
+                    source_drop_probs=[
+                        getattr(t, "source_dropout_probs", {}).get(source, 0.0)
+                        for source in (getattr(self.cfg.data, "input_sources", None) or [])
+                    ] or None,
+                    month_drop_prob=getattr(t, "month_dropout_prob", 0.0),
+                    max_months_per_sample=getattr(t, "max_months_per_sample", 0),
+                    spatial_block_prob=getattr(t, "spatial_block_prob", 0.0),
+                    spatial_block_size=getattr(t, "spatial_block_size", 16),
+                    spatial_block_ratio=getattr(t, "spatial_block_ratio", 0.0),
                 )
 
                 if self.global_rank == 0 and step == 0:
@@ -511,14 +587,54 @@ class DDPv13Trainer:
 
                 # ★ 像素级语义分割监督（WorldCover 等）
                 semantic_seg_w = getattr(t, 'semantic_seg_weight', 0.0)
+                semantic_warmup = getattr(t, "semantic_seg_warmup_epochs", 0)
+                if semantic_warmup > 0:
+                    semantic_seg_w *= min(1.0, (epoch + 1) / semantic_warmup)
                 semantic_seg_loss = torch.tensor(0.0, device=self.device)
                 if semantic_seg_w > 0 and "semantic_labels" in batch and student_out.semantic_seg_logits is not None:
                     sem_logits = student_out.semantic_seg_logits.float()  # [B, C, H, W]
                     sem_labels = batch["semantic_labels"]  # [B, S_sem, H, W]
                     if sem_labels.shape[1] > 0:
-                        sem_target = sem_labels[:, 0, :, :]  # [B, H, W]
-                        ignore_idx = getattr(self.cfg.data, 'semantic_seg_ignore_index', 255)
-                        semantic_seg_loss = F.cross_entropy(sem_logits, sem_target, ignore_index=ignore_idx)
+                        if getattr(t, "semantic_seg_loss_type", "categorical") == "binary":
+                            task_names = list(self.cfg.data.semantic_seg_sources)
+                            pos_weight_map = getattr(t, "semantic_seg_pos_weights", {})
+                            task_weight_map = getattr(t, "semantic_seg_task_weights", {})
+                            pos_weights = torch.tensor(
+                                [pos_weight_map.get(name, 1.0) for name in task_names],
+                                device=self.device,
+                            ).view(1, -1, 1, 1)
+                            task_weights = torch.tensor(
+                                [task_weight_map.get(name, 1.0) for name in task_names],
+                                device=self.device,
+                            )
+                            element_loss = F.binary_cross_entropy_with_logits(
+                                sem_logits,
+                                sem_labels.float(),
+                                pos_weight=pos_weights,
+                                reduction="none",
+                            )
+                            task_loss = element_loss.mean(dim=(0, 2, 3))
+                            semantic_seg_loss = (task_loss * task_weights).sum() / task_weights.sum().clamp(min=1.0)
+
+                            hard_negative_ratio = getattr(t, "semantic_seg_hard_negative_ratio", 0.0)
+                            hard_negative_weight = getattr(t, "semantic_seg_hard_negative_weight", 0.0)
+                            hard_negative_warmup = getattr(t, "semantic_seg_hard_negative_warmup_epochs", 0)
+                            if (
+                                hard_negative_ratio > 0
+                                and hard_negative_weight > 0
+                                and epoch + 1 >= hard_negative_warmup
+                            ):
+                                negative_loss = element_loss.masked_fill(sem_labels.bool(), float("-inf"))
+                                flat_negative = negative_loss.flatten(2)
+                                count = max(1, int(flat_negative.shape[-1] * hard_negative_ratio))
+                                hard_negative = flat_negative.topk(count, dim=-1).values
+                                finite = torch.isfinite(hard_negative)
+                                hard_negative_loss = hard_negative.masked_fill(~finite, 0.0).sum() / finite.sum().clamp(min=1)
+                                semantic_seg_loss = semantic_seg_loss + hard_negative_weight * hard_negative_loss
+                        else:
+                            sem_target = sem_labels[:, 0, :, :]  # [B, H, W]
+                            ignore_idx = getattr(self.cfg.data, 'semantic_seg_ignore_index', 255)
+                            semantic_seg_loss = F.cross_entropy(sem_logits, sem_target.long(), ignore_index=ignore_idx)
                 elif student_out.semantic_seg_logits is not None:
                     # Dummy: 确保 semantic_seg_head 参数参与 backward
                     dummy_cls = dummy_cls + student_out.semantic_seg_logits.sum() * 0.0
@@ -965,8 +1081,11 @@ class DDPv13Trainer:
             batch = {k: _move_to_device(v) for k, v in batch.items()}
             if "label" not in batch:
                 continue
-            use_bf16_eval = getattr(self.cfg.training, 'use_bf16', True)
-            with torch.autocast(device_type="npu", dtype=torch.bfloat16, enabled=use_bf16_eval):
+            with torch.autocast(
+                device_type=self.device_type,
+                dtype=self.amp_dtype,
+                enabled=self.amp_enabled,
+            ):
                 has_dual = all(k in batch for k in ['valid_start_w1', 'valid_end_w1', 'valid_start_w2', 'valid_end_w2'])
                 out = self.model(
                     source_frames=batch["source_frames"],

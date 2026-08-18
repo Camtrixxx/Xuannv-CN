@@ -68,6 +68,7 @@ def compute_recon_loss(
         if tgt_t.shape[1] > pred_c:
             tgt_t = tgt_t[:, :pred_c]
         pixel_valid = (~torch.isnan(tgt_t)).float()
+        safe_target = torch.nan_to_num(tgt_t, nan=0.0, posinf=0.0, neginf=0.0)
 
         loss_type = 0
         if target_loss_type is not None:
@@ -81,7 +82,7 @@ def compute_recon_loss(
             pred_t = pred_src[:, inner_idx][valid_b] if pred_src.dim() == 5 else pred_src[valid_b]
 
             if loss_type == 1:
-                tgt_labels = tgt_t.argmax(dim=1).long()
+                tgt_labels = safe_target.argmax(dim=1).long()
                 loss_t = F.cross_entropy(pred_t[:, :num_classes], tgt_labels, reduction='mean')
             else:
                 mask = pixel_valid
@@ -95,7 +96,7 @@ def compute_recon_loss(
                             mode="nearest",
                         ).squeeze(1)
                     mask = mask * rm[:, None, :, :]
-                diff = torch.abs(pred_t - tgt_t) * mask
+                diff = torch.abs(pred_t - safe_target) * mask
                 denom = mask.sum().clamp(min=1.0)
                 loss_t = diff.sum() / denom
             inner_loss = inner_loss + loss_t

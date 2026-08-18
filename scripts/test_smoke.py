@@ -13,16 +13,21 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 import torch
-import torch_npu
 from src.config import load_config
 from src.models.model import AEFModel
 from src.data.builder import build_dataloader
 from src.training.loops import compute_recon_loss
+from src.utils.device import get_device, resolve_device_type, set_device
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="configs/config_multires_v1_quick.yaml")
+    parser.add_argument(
+        "--device-backend",
+        choices=("auto", "cuda", "npu", "cpu"),
+        default="auto",
+    )
     args = parser.parse_args()
 
     print("=" * 60)
@@ -52,7 +57,8 @@ def main():
     print(f"  Target mask: {item['target_mask']}")
 
     # 3. 创建模型
-    device = "npu:0"
+    device_type = resolve_device_type(args.device_backend)
+    device = set_device(device_type, 0) if device_type != "cpu" else get_device(device_type="cpu")
     model = AEFModel(cfg).to(device)
     print(f"\n[3/5] Model created on {device}")
 
@@ -103,6 +109,8 @@ def main():
             batch.get("target_loss_type"),
             cfg.data.num_classes,
         )
+        if not torch.isfinite(recon):
+            raise RuntimeError(f"重建损失不是有限值: {recon.item()}")
         print(f"\n[5/5] Reconstruction loss: {recon.item():.4f}")
     except Exception as e:
         print(f"\n[5/5] Loss FAILED: {e}")

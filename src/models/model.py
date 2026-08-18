@@ -155,7 +155,16 @@ class AEFModel(nn.Module):
         # ★ 像素级语义分割头（可选）：直接在 embedding_map 上预测 WorldCover 等类别
         semantic_seg_sources = getattr(d, "semantic_seg_sources", [])
         if semantic_seg_sources:
-            self.semantic_seg_head = nn.Conv2d(m.embedding_dim, d.num_classes, kernel_size=1)
+            semantic_channels = (
+                len(semantic_seg_sources)
+                if getattr(cfg.training, "semantic_seg_loss_type", "categorical") == "binary"
+                else d.num_classes
+            )
+            self.semantic_seg_head = nn.Conv2d(
+                m.embedding_dim,
+                semantic_channels,
+                kernel_size=1,
+            )
         else:
             self.semantic_seg_head = None
 
@@ -438,23 +447,24 @@ class AEFModel(nn.Module):
             for src_id, dec in enumerate(self.per_source_decoders):
                 tgt_h, tgt_w = self._target_output_sizes[src_id]
                 out_ch = self._per_source_out_channels[src_id]
-                # 所有样本都过该 decoder（target_source_idx 用于在 loss 中选择对应 target）
+                # 每个 decoder 只处理自身目标，避免重复解码全部目标导致 6 倍开销。
+                target_index = min(src_id, T_tgt - 1)
+                flat_index = torch.arange(B, device=flat_map.device) * T_tgt + target_index
                 out = dec(
-                    flat_map,
-                    window_code=cond_window,
-                    relative_time=cond_reltime,
-                    metadata=cond_meta,
-                )  # [B*T_tgt, out_ch, dec_h, dec_w]
+                    flat_map[flat_index],
+                    window_code=cond_window[flat_index],
+                    relative_time=cond_reltime[flat_index],
+                    metadata=cond_meta[flat_index],
+                )  # [B, out_ch, dec_h, dec_w]
                 # 插值到目标分辨率
                 if out.shape[-2:] != (tgt_h, tgt_w):
                     out = F.interpolate(out, size=(tgt_h, tgt_w), mode="bilinear", align_corners=False)
                 out = out.to(flat_map.dtype)
-                # reshape 回 [B, T_tgt, out_ch, tgt_h, tgt_w]
-                out = out.reshape(B, T_tgt, out_ch, tgt_h, tgt_w)
+                out = out.reshape(B, out_ch, tgt_h, tgt_w)
                 reconstructions.append(out)
                 dummy_dec = dummy_dec + out.sum() * 1e-12
             # 加 dummy 梯度确保所有 decoder 参数参与 backward
-            reconstructions = [r + dummy_dec.view(1, 1, 1, 1, 1) for r in reconstructions]
+            reconstructions = [r + dummy_dec.view(1, 1, 1, 1) for r in reconstructions]
         else:
             max_ch = max(max(self._per_source_out_channels), self.cfg.data.num_classes)
             dec_h, dec_w = flat_map.shape[2], flat_map.shape[3]  # decoder 输出分辨率 (通常 64x64)
@@ -545,7 +555,9 @@ class AEFModel(nn.Module):
         if patch_id_logits is None and self.patch_id_head is not None:
             dummy_cls = dummy_cls  # head exists, logits computed
         if isinstance(reconstructions, list):
-            reconstructions = [r + dummy_cls.view(1, 1, 1, 1, 1) for r in reconstructions]
+            reconstructions = [
+                r + dummy_cls.view(*([1] * r.dim())) for r in reconstructions
+            ]
         else:
             reconstructions = reconstructions + dummy_cls.view(1, 1, 1, 1, 1)
 
