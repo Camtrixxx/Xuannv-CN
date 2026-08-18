@@ -1,6 +1,6 @@
 # xuannv
 
-面向多源遥感时序的通用表征学习项目，运行于 Huawei Ascend NPU。当前分支 `haidian-train-accel` 用于梳理海淀训练链路并开展训练加速。
+面向多源遥感时序的通用表征学习项目。当前分支 `haidian-train-accel` 以本服务器的 NVIDIA A800 为主训练平台，同时保留 Huawei Ascend NPU 兼容能力。
 
 ## 核心链路
 
@@ -28,43 +28,46 @@ YAML 配置
 
 更详细的边界和维护建议见 [仓库指南](docs/REPOSITORY_GUIDE_20260818.md)、[配置索引](configs/CONFIG_CATALOG_20260818.md) 和 [脚本索引](scripts/SCRIPT_CATALOG_20260818.md)。
 
-## 环境
+## 本服务器环境
 
-- Python 3.11
-- PyTorch 2.1.0 + `torch_npu` 2.1.0.post18
-- 8 × Huawei Ascend 910B4，DDP 后端为 `hccl`
+- conda 环境：`hyh-dl`
+- Python 3.10，CUDA 版 PyTorch
+- 8 × NVIDIA A800-SXM4-80GB，DDP 后端为 `nccl`
+- 设备后端默认自动识别：A800 使用 CUDA，Ascend 使用 NPU
 
 ```bash
-conda activate xuannv
+conda activate hyh-dl
 pip install -e .
 ```
 
-## 启动海淀训练
+## 最新海淀训练
 
-启动器会先展示 `npu-smi info`，并在 tmux 中执行训练：
+生产配置基于数据包的最新 `haidian_embedding_v1.yaml` 整理，使用完整 320 个 patch、2025-12 至 2026-05 六个月、五路输入和 13 个 OSM 弱语义任务：
 
 ```bash
-bash scripts/train/launch_v13.sh \
-  --config configs/config_haidian_v42_planet.yaml \
-  --npus 0,1,2,3 \
-  --session haidian_train_accel
+bash scripts/train/launch_haidian_p10c_a800.sh
 ```
+
+启动器会先检查所选 GPU 显存占用，再在 tmux 中运行。默认避开当前有服务的 GPU 0，使用物理 GPU 1-7；可通过 `--gpus` 覆盖。
 
 查看训练状态：
 
 ```bash
-tmux capture-pane -t haidian_train_accel -p | tail -30
+/home/heyuhang/miniconda3/envs/hyh-dl/bin/tmux \
+  capture-pane -t haidian_p10c_a800 -p | tail -30
 ```
 
-如需直接调试入口，可在确认 NPU 空闲后执行：
+单卡快速验证：
 
 ```bash
-ASCEND_RT_VISIBLE_DEVICES=0,1 \
-torchrun --nproc_per_node=2 scripts/train/train.py \
-  --config configs/config_multires_v1_quick.yaml --save-every 1
+CUDA_VISIBLE_DEVICES=1 python scripts/test_smoke.py \
+  --config configs/config_haidian_p10c_a800_quick.yaml \
+  --device-backend cuda
 ```
 
 全量海淀训练必须使用 320 个 patch；快速配置只用于验证流程。
+
+详细环境结论、配置映射和已验证命令见 [A800 适配说明](docs/A800_SERVER_ADAPTATION_20260818.md)。原 Ascend 启动方式仍保留在 `scripts/train/launch_v13.sh`。
 
 ## 评估
 
@@ -74,7 +77,7 @@ bash scripts/eval/launch_eval.sh \
   --mode all
 ```
 
-不同服务器上的数据、统计量和 checkpoint 不会随 Git 迁移。迁移后先核对配置中的本地路径，`manifest_path` 和 `filter_2025_monthly` 按项目约束保持不变。
+不同服务器上的数据、统计量和 checkpoint 不会随 Git 迁移。当前 A800 配置已指向 `/data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/`；迁移后需要同步修改服务器配置中的本地路径。
 
 ## 开发约束
 
