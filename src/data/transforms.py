@@ -19,7 +19,14 @@ from rasterio.transform import from_bounds
 from rasterio.warp import Resampling as RioResampling, reproject
 
 # 论文设计: 3类基础输入源 + 可选高分辨率补充源
-INPUT_SOURCES = ["s2", "s1", "landsat", "planet"]
+INPUT_SOURCES = [
+    "s2",
+    "s1",
+    "landsat",
+    "planet",
+    "highres_optical_haidian",
+    "highres_sar_haidian",
+]
 
 # 7类目标源: (name, loss_type, sensor_src)
 # loss_type: 0=MSE  1=CrossEntropy  2=Dice  3=CE+Dice  4=SmoothL1  5=Huber
@@ -43,6 +50,8 @@ SOURCE_TYPE_MAP = {
     "planet": 6,       # PlanetScope 3m 高分辨率光学（BGRN 4 通道）
     "jrc_water": 7,
     "tianyi_sar": 5,   # 天仪卫星 X 波段 SAR（1通道 VV，已是 dB 值）
+    "highres_optical_haidian": 8,
+    "highres_sar_haidian": 9,
 }
 
 # 预处理常量 (对齐原版 AEF)

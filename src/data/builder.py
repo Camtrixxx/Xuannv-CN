@@ -7,6 +7,7 @@ from torch.utils.data import DataLoader, DistributedSampler, default_collate
 from src.config import Config
 from src.data.dataset import HarbinPatchDataset
 from src.data.multi_region_dataset import MultiRegionPatchDataset
+from src.data.p10c_dataset import P10CManifestDataset
 
 
 def _collate_tensor_list(key: str, batch: list[dict]) -> list[torch.Tensor]:
@@ -49,7 +50,9 @@ def build_dataloader(
     Returns:
         PyTorch DataLoader.
     """
-    if getattr(cfg.data, 'multi_region_manifest', None):
+    if cfg.data.dataset_type == "p10c_manifest":
+        dataset = P10CManifestDataset(cfg, training=training)
+    elif getattr(cfg.data, 'multi_region_manifest', None):
         dataset = MultiRegionPatchDataset(cfg)
     else:
         dataset = HarbinPatchDataset(cfg)
@@ -66,8 +69,8 @@ def build_dataloader(
 
     sampler = DistributedSampler(dataset, num_replicas=world_size, rank=rank, shuffle=training) if distributed else None
 
-    # Data is pre-loaded in memory (dataset._cache), no need for background workers
-    num_workers = 0
+    # 旧数据集预加载到内存；P10C 数据量较大，使用多进程按需读取。
+    num_workers = cfg.data.num_workers if cfg.data.dataset_type == "p10c_manifest" else 0
     use_multires = getattr(cfg.data, "use_multires", False)
     return DataLoader(
         dataset,
@@ -76,6 +79,7 @@ def build_dataloader(
         shuffle=(sampler is None and training),
         num_workers=num_workers,
         pin_memory=True,
-        drop_last=training,
+        persistent_workers=num_workers > 0,
+        drop_last=training and cfg.data.dataset_type != "p10c_manifest",
         collate_fn=multires_collate_fn if use_multires else None,
     )

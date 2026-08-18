@@ -68,6 +68,7 @@ class SensorEncoderBank(nn.Module):
     _SOURCE_TYPE_ID: dict[str, int] = {
         "s2": 0, "s1": 1, "landsat": 2, "s2_hr": 3, "s1_hr": 4,
         "tianyi_sar": 5, "planet": 6,
+        "highres_optical_haidian": 8, "highres_sar_haidian": 9,
     }
 
     def __init__(
@@ -141,8 +142,12 @@ class SensorEncoderBank(nn.Module):
 
         encoded_list = []
         for s_idx in range(S):
-            src_type = int(source_type_ids[0, s_idx].item())
-            src_name = source_names.get(src_type, "s2")
+            if is_multires and s_idx < len(self.input_sources):
+                # 多分辨率输入顺序由配置固定，避免每源一次 GPU→CPU .item() 同步。
+                src_name = self.input_sources[s_idx]
+            else:
+                src_type = int(source_type_ids[0, s_idx].item())
+                src_name = source_names.get(src_type, "s2")
             encoder = self.encoders[src_name] if src_name in self.encoders else self.encoders["s2"]
 
             if is_multires:
