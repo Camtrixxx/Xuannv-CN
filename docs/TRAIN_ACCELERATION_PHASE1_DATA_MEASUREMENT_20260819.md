@@ -1,7 +1,9 @@
 # 训练加速第一阶段：数据与测量执行方案
 
-**日期：** 2026-08-19  
-**适用分支：** `train-acceleration`  
+**日期：** 2026-08-19
+
+**适用分支：** `train-acceleration`
+
 **阶段目标：** 建立可信的端到端性能基线，定位数据供给瓶颈，并验证 GeoTIFF 转换为 NPY 缓存是否值得投入。
 
 ## 1. 背景与当前基线
@@ -255,32 +257,42 @@ p10c_numpy_cache_v1/
 
 ### T1：测量口径修正
 
-**工作：** 修正训练和 DataLoader 的计时边界，增加设备同步 benchmark 模式、每 rank 统计和环境指纹。  
-**产出：** benchmark 脚本、JSON schema、一次原始 TIFF 基线报告。  
+**工作：** 修正训练和 DataLoader 的计时边界，增加设备同步 benchmark 模式、每 rank 统计和环境指纹。
+
+**产出：** benchmark 脚本、JSON schema、一次原始 TIFF 基线报告。
+
 **验收：** 各阶段之和能解释 `step_wall`，误差小于 5%；`loader_wait` 能捕获当前约 20 秒/batch 的等待。
 
 ### T2：数据清单与 metadata 审计
 
-**工作：** 扫描全量 TIFF 的 shape、dtype、CRS、transform、nodata、band metadata 和异常项。  
-**产出：** `inventory.json`、异常列表、预计 NPY 空间占用。  
+**工作：** 扫描全量 TIFF 的 shape、dtype、CRS、transform、nodata、band metadata 和异常项。
+
+**产出：** `inventory.json`、异常列表、预计 NPY 空间占用。
+
 **验收：** 文件数和 manifest 引用数可对账；metadata 不一致项有明确处理策略。
 
 ### T3：32 patch 转换原型
 
-**工作：** 实现可断点续转的 NPY 转换器、缓存清单、metadata 和哈希报告。  
-**产出：** `p10c_numpy_cache_v1` 原型，不纳入 Git。  
+**工作：** 实现可断点续转的 NPY 转换器、缓存清单、metadata 和哈希报告。
+
+**产出：** `p10c_numpy_cache_v1` 原型，不纳入 Git。
+
 **验收：** 文件级和 Dataset 级校验全部通过，原始 TIFF 无修改。
 
 ### T4：格式与位置对照 benchmark
 
-**工作：** 执行 A-E 对照，扫描 worker，记录单 GPU 和短 DDP 数据。  
-**产出：** 原始 JSON、汇总表、性能火焰图或阶段占比图。  
+**工作：** 执行 A-E 对照，扫描 worker，记录单 GPU 和短 DDP 数据。
+
+**产出：** 原始 JSON、汇总表、性能火焰图或阶段占比图。
+
 **验收：** 每组至少 3 次重复；报告包含 p50/p90/p99、总吞吐、抖动和失败情况。
 
 ### T5：决策评审
 
-**工作：** 根据统一门槛决定第二阶段采用本地 TIFF、聚合 NPY，还是更强的 shard 格式。  
-**产出：** 第一阶段结论和第二阶段实施清单。  
+**工作：** 根据统一门槛决定第二阶段采用本地 TIFF、聚合 NPY，还是更强的 shard 格式。
+
+**产出：** 第一阶段结论和第二阶段实施清单。
+
 **验收：** 能回答瓶颈主要来自存储位置、文件数、解码还是 CPU 处理，并量化各项收益。
 
 ## 8. 决策门槛
