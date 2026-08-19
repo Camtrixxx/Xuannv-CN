@@ -79,3 +79,8 @@ aef_reference/outputs_olmoearth/
 kernel_meta/
 out/haidian_label/*.npz
 .worktrees/
+
+# 大型参考文档（应存储在外部）
+docs/references/**/*.pdf
+docs/references/**/*.pptx
+docs/references/earth_embedding_papers/
