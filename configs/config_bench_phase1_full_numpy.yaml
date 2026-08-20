@@ -1,0 +1,38 @@
+_base_: config_bench_baseline.yaml
+
+experiment:
+  name: bench_phase1_full_numpy
+  output_dir: /tmp/xuannv_bench_phase1_full_numpy
+
+data:
+  dataset_type: p10c_numpy
+  numpy_cache_root: /tmp/xuannv_p10c_numpy_full_local_v1
+  data_root: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian
+  manifest_path: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/manifest_subset.json
+  stats_dir: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/statistics/haidian
+  num_samples: 320
+  num_workers: 2
+  max_patches: null
+  patch_list: null
+  supervised_label_roots:
+    haidian_osm_building: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_building
+    haidian_osm_major_road: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_major_road
+    haidian_osm_minor_road: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_minor_road
+    haidian_osm_rail: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_rail
+    haidian_osm_water: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_water
+    haidian_osm_green: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_green
+    haidian_osm_agriculture: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_agriculture
+    haidian_osm_residential: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_residential
+    haidian_osm_commercial: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_commercial
+    haidian_osm_industrial: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_industrial
+    haidian_osm_construction: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_construction
+    haidian_osm_path_walk: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_path_walk
+    haidian_osm_playground: /tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_playground
+
+training:
+  epochs: 1
+  max_steps_per_epoch: 10
+  benchmark_sync: true
+  checkpoint_enabled: false
+  knn_eval_enabled: false
+  full_eval_enabled: false

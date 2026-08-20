@@ -379,16 +379,37 @@ class DDPv13Trainer:
         import itertools, time
         max_steps = getattr(t, 'max_steps_per_epoch', None)
         iterator = itertools.islice(dataloader, max_steps) if max_steps else dataloader
-        for step, batch in enumerate(iterator):
-            t0 = time.time()
+
+        def _synchronize_for_benchmark() -> None:
+            if not getattr(t, "benchmark_sync", False):
+                return
+            if self.device_type == "npu":
+                torch.npu.synchronize()
+            else:
+                torch.cuda.synchronize()
+
+        def _timed_batches(source):
+            source_iterator = iter(source)
+            while True:
+                step_started = time.perf_counter()
+                try:
+                    value = next(source_iterator)
+                except StopIteration:
+                    return
+                yield value, time.perf_counter() - step_started, step_started
+
+        for step, (batch, t_loader, t0) in enumerate(_timed_batches(iterator)):
             def _move_to_device(v):
                 if isinstance(v, torch.Tensor):
-                    return v.to(self.device)
+                    return v.to(self.device, non_blocking=True)
                 if isinstance(v, list) and v and isinstance(v[0], torch.Tensor):
-                    return [x.to(self.device) for x in v]
+                    return [x.to(self.device, non_blocking=True) for x in v]
                 return v
+            _synchronize_for_benchmark()
+            h2d_started = time.perf_counter()
             batch = {k: _move_to_device(v) for k, v in batch.items()}
-            t_data = time.time() - t0
+            _synchronize_for_benchmark()
+            t_h2d = time.perf_counter() - h2d_started
 
             max_steps = getattr(t, 'max_steps_per_epoch', None)
             effective_steps = min(len(dataloader), max_steps) if max_steps else len(dataloader)
@@ -400,7 +421,8 @@ class DDPv13Trainer:
                 else:
                     pg["lr"] = lr
 
-            t1 = time.time()
+            _synchronize_for_benchmark()
+            t1 = time.perf_counter()
             with torch.autocast(
                 device_type=self.device_type,
                 dtype=self.amp_dtype,
@@ -477,8 +499,9 @@ class DDPv13Trainer:
                     target_valid_end_ms=batch.get("target_valid_end_ms"),
                     dual_window=False,
                 )
-                t_forward = time.time() - t1
-                t2 = time.time()
+                _synchronize_for_benchmark()
+                t_forward = time.perf_counter() - t1
+                t2 = time.perf_counter()
 
                 # Reconstruction
                 recon = self._compute_recon_loss(student_out.reconstructions, batch)
@@ -960,8 +983,9 @@ class DDPv13Trainer:
                 # 继续执行后续梯度累积逻辑（不 step），保持所有 rank 同步
 
             total = total / accum_steps
-            t_loss = time.time() - t2
-            t3 = time.time()
+            _synchronize_for_benchmark()
+            t_loss = time.perf_counter() - t2
+            t3 = time.perf_counter()
             if self.scaler is not None:
                 self.scaler.scale(total).backward()
             else:
@@ -992,8 +1016,9 @@ class DDPv13Trainer:
                     self.optimizer.zero_grad()
                     self.update_teacher()
                 
-            t_backward = time.time() - t3
-            t_step = time.time() - t0
+            _synchronize_for_benchmark()
+            t_backward = time.perf_counter() - t3
+            t_step = time.perf_counter() - t0
 
             # ========== 精简损失累加（只保留关键指标） ==========
             for k, v in {
@@ -1028,7 +1053,9 @@ class DDPv13Trainer:
                           f"aef=[sp={aef_spatial_val.item():.3f},gl={aef_global_val.item():.3f}] "
                           f"olmo=[sp={olmo_spatial_val.item():.3f},gl={olmo_global_val.item():.3f}] "
                           f"lr={lr:.6f} "
-                          f"[t={t_step:.2f}s data={t_data:.2f} fwd={t_forward:.2f} loss={t_loss:.2f} bwd={t_backward:.2f}]")
+                          f"[t={t_step:.2f}s loader={t_loader:.2f} h2d={t_h2d:.2f} "
+                          f"fwd={t_forward:.2f} loss={t_loss:.2f} bwd={t_backward:.2f} "
+                          f"sync={int(getattr(t, 'benchmark_sync', False))}]")
                     print(step_msg)
                     if self.log_file:
                         self.log_file.write(step_msg + "\n")

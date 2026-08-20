@@ -1,0 +1,225 @@
+experiment:
+  name: bench_baseline
+  seed: 42
+  output_dir: /data/heyuhang/xuannv/outputs/bench_baseline
+
+data:
+  dataset_type: p10c_manifest
+  data_root: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian
+  manifest_path: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/manifest_p6a_202512_202605_pixelmask_clean_osm_landcover.json
+  stats_dir: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/statistics/haidian
+  num_samples: 320
+  max_patches: null
+  batch_size: 3
+  num_workers: 8
+  image_size: 128
+  max_frames: 6
+  num_classes: 11
+  input_dim: 12
+  metadata_dim: 4
+  num_input_sources: 5
+  num_target_sources: 6
+  preload: false
+  random_target_frame: true
+  spatial_augmentation: false
+  temporal_window_augmentation: false
+  filter_2025_monthly: false
+  use_multires: true
+  input_sources:
+    - s2
+    - s1
+    - landsat
+    - highres_optical_haidian
+    - highres_sar_haidian
+  source_channels:
+    s2: 12
+    s1: 2
+    landsat: 7
+    highres_optical_haidian: 3
+    highres_sar_haidian: 1
+  source_image_sizes:
+    s2: 128
+    s1: 128
+    landsat: 128
+    worldcover: 128
+    highres_optical_haidian: 427
+    highres_sar_haidian: 427
+  months:
+    - 2025-12
+    - 2026-01
+    - 2026-02
+    - 2026-03
+    - 2026-04
+    - 2026-05
+  target_sources:
+    - {name: s2, loss_type: 0, sensor_src: s2, out_channels: 12}
+    - {name: s1, loss_type: 0, sensor_src: s1, out_channels: 2}
+    - {name: landsat, loss_type: 0, sensor_src: landsat, out_channels: 7}
+    - {name: worldcover, loss_type: 1, sensor_src: worldcover, out_channels: 11}
+    - {name: highres_optical_haidian, loss_type: 0, sensor_src: highres_optical_haidian, out_channels: 3}
+    - {name: highres_sar_haidian, loss_type: 0, sensor_src: highres_sar_haidian, out_channels: 1}
+  semantic_seg_sources:
+    - haidian_osm_building
+    - haidian_osm_major_road
+    - haidian_osm_minor_road
+    - haidian_osm_rail
+    - haidian_osm_water
+    - haidian_osm_green
+    - haidian_osm_agriculture
+    - haidian_osm_residential
+    - haidian_osm_commercial
+    - haidian_osm_industrial
+    - haidian_osm_construction
+    - haidian_osm_path_walk
+    - haidian_osm_playground
+  supervised_label_roots:
+    haidian_osm_building: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_building
+    haidian_osm_major_road: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_major_road
+    haidian_osm_minor_road: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_minor_road
+    haidian_osm_rail: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_rail
+    haidian_osm_water: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_water
+    haidian_osm_green: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_green
+    haidian_osm_agriculture: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_agriculture
+    haidian_osm_residential: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_residential
+    haidian_osm_commercial: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_commercial
+    haidian_osm_industrial: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_industrial
+    haidian_osm_construction: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_construction
+    haidian_osm_path_walk: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_path_walk
+    haidian_osm_playground: /data/heyuhang/dataset/haidian_embedding_v1_p10c_filtered_training_data_202512_202605/processed/haidian/labels/osm_playground
+
+model:
+  input_dim: 12
+  stem_dim: 32
+  precision_dim: 128
+  time_dim: 256
+  space_dim: 512
+  embedding_dim: 64
+  time_code_dim: 64
+  window_code_dim: 64
+  relative_time_code_dim: 16
+  num_blocks: 6
+  num_heads: 8
+  vmf_kappa: 2000.0
+  reconstruction_channels: 12
+  metadata_dim: 4
+  num_sensor_types: 16
+  gradient_checkpointing: true
+  per_source_decoders: true
+  source_channels:
+    s2: 12
+    s1: 2
+    landsat: 7
+    highres_optical_haidian: 3
+    highres_sar_haidian: 1
+  stem_channels: 12
+  skip_l2_norm_training: true
+  common_spatial_size: [64, 64]
+  source_stem_stride:
+    s2: 2
+    s1: 2
+    landsat: 2
+    highres_optical_haidian: 8
+    highres_sar_haidian: 8
+  source_stem_layers:
+    s2: 1
+    s1: 1
+    landsat: 1
+    highres_optical_haidian: 1
+    highres_sar_haidian: 1
+
+training:
+  knn_eval_enabled: false
+  checkpoint_enabled: false
+  epochs: 3
+  lr: 2.0e-6
+  lr_min: 1.0e-7
+  weight_decay: 0.05
+  warmup_epochs: 30
+  gradient_accumulation_steps: 2
+  grad_clip_norm: 1.0
+  save_every: 10000
+  eval_every: 10000
+  full_eval_enabled: false
+  amp: true
+  amp_dtype: bfloat16
+  use_bf16: true
+  find_unused_parameters: false
+  reconstruction_weight: 1.0
+  recon_warmup_epochs: 1
+  source_recon_weights: [0.8, 0.25, 0.45, 0.45, 0.9, 0.35]
+  use_pre_norm_uniform: true
+  pre_norm_uniform_weight: 0.06
+  uniformity_warmup_epochs: 60
+  batch_uniformity_weight: 0.0
+  uniformity_weight: 0.0
+  consistency_weight: 0.0
+  classification_weight: 0.0
+  semantic_seg_weight: 0.14
+  semantic_seg_warmup_epochs: 80
+  semantic_seg_loss_type: binary
+  semantic_seg_task_weights:
+    haidian_osm_building: 1.3
+    haidian_osm_major_road: 1.4
+    haidian_osm_minor_road: 1.2
+    haidian_osm_rail: 0.8
+    haidian_osm_water: 1.3
+    haidian_osm_green: 0.8
+    haidian_osm_agriculture: 0.8
+    haidian_osm_residential: 0.6
+    haidian_osm_commercial: 0.6
+    haidian_osm_industrial: 0.6
+    haidian_osm_construction: 0.6
+    haidian_osm_path_walk: 0.6
+    haidian_osm_playground: 0.5
+  semantic_seg_pos_weights:
+    haidian_osm_building: 3.0
+    haidian_osm_major_road: 3.5
+    haidian_osm_minor_road: 3.5
+    haidian_osm_rail: 3.0
+    haidian_osm_water: 2.0
+    haidian_osm_green: 1.8
+    haidian_osm_agriculture: 2.5
+    haidian_osm_residential: 1.8
+    haidian_osm_commercial: 2.5
+    haidian_osm_industrial: 2.5
+    haidian_osm_construction: 2.5
+    haidian_osm_path_walk: 3.5
+    haidian_osm_playground: 2.0
+  semantic_seg_hard_negative_ratio: 0.02
+  semantic_seg_hard_negative_weight: 0.35
+  semantic_seg_hard_negative_warmup_epochs: 120
+  student_frame_drop_rate: 0.0
+  student_source_drop_rate: 0.0
+  student_front_drop_prob: 0.0
+  student_back_drop_prob: 0.0
+  source_dropout_probs:
+    s2: 0.18
+    s1: 0.35
+    landsat: 0.35
+    highres_optical_haidian: 0.0
+    highres_sar_haidian: 0.0
+  month_dropout_prob: 0.65
+  max_months_per_sample: 4
+  spatial_block_prob: 0.65
+  spatial_block_size: 16
+  spatial_block_ratio: 0.32
+  orthogonality_weight: 0.0
+  variance_weight: 0.0
+  covariance_weight: 0.0
+  decorrelation_weight: 0.0
+  bottleneck_cls_weight: 0.0
+  aux_classification_weight: 0.0
+  temporal_contrastive_weight: 0.0
+  temporal_gap_aware_weight: 0.0
+  inter_patch_infonce_weight: 0.0
+  erank_loss_weight: 0.0
+  coding_rate_weight: 0.0
+  lmim_weight: 0.0
+  patch_id_loss_weight: 0.0
+  hyperspherical_uniform_weight: 0.0
+  spherical_variance_weight: 0.0
+  memory_bank_size: 512
+
+evaluation:
+  knn_k: 5
+  bootstrap_samples: 100
