@@ -1,0 +1,8 @@
+{
+  "patch_count": 320,
+  "file_count": 56656,
+  "copied_bytes": 13219263980,
+  "elapsed_seconds": 118.95862433873117,
+  "source_storage": "fuse.quarkfs_client",
+  "target_storage": "local_overlay"
+}

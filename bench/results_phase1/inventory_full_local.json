@@ -1,0 +1,5425 @@
+{
+  "config": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/config_local_tiff.yaml",
+  "manifest": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/manifest_subset.json",
+  "patch_count": 320,
+  "metadata_limit_per_category": 0,
+  "workers": 8,
+  "elapsed_seconds": 75.33732647821307,
+  "total_unique_references": 56656,
+  "categories": {
+    "highres_optical_haidian": {
+      "referenced_files": 1920,
+      "scanned_files": 1920,
+      "scanned_bytes": 3648088626,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 6,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_optical/highres_optical_20251209_patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null,
+              null,
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              3,
+              427,
+              427
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              2.997658079625293,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -2.997658079625293,
+              4416563.021413146
+            ],
+            "units": [
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "count": 6,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_optical/highres_optical_20251209_patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null,
+              null,
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              3,
+              427,
+              427
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              2.997658079625293,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -2.997658079625293,
+              4416563.021413146
+            ],
+            "units": [
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "count": 6,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_optical/highres_optical_20251209_patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null,
+              null,
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              3,
+              427,
+              427
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              2.997658079625293,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -2.997658079625293,
+              4416563.021413146
+            ],
+            "units": [
+              null,
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 1920,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_optical/highres_optical_20251209_patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null,
+              null,
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              3,
+              427,
+              427
+            ],
+            "units": [
+              null,
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.007033633169097205,
+        "max": 0.13896158151328564
+      }
+    },
+    "highres_optical_haidian_mask": {
+      "referenced_files": 1920,
+      "scanned_files": 1920,
+      "scanned_bytes": 2143384,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 6,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_optical/highres_optical_20251209_patch_000000_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              427,
+              427
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              2.997658079625293,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -2.997658079625293,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 6,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_optical/highres_optical_20251209_patch_000001_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              427,
+              427
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              2.997658079625293,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -2.997658079625293,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 6,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_optical/highres_optical_20251209_patch_000002_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              427,
+              427
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              2.997658079625293,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -2.997658079625293,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 1920,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_optical/highres_optical_20251209_patch_000000_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              427,
+              427
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.0063671313701585555,
+        "max": 0.10885724890977144
+      }
+    },
+    "highres_sar_haidian": {
+      "referenced_files": 10874,
+      "scanned_files": 10874,
+      "scanned_bytes": 6798399686,
+      "metadata_variant_count": 318,
+      "metadata_variant_examples": [
+        {
+          "count": 62,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_sar/highres_sar_20251206_patch_000003.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "VV"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              427,
+              427
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              2.997658079625293,
+              0.0,
+              438854.23630315374,
+              0.0,
+              -2.997658079625293,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 62,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_sar/highres_sar_20251206_patch_000004.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "VV"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              427,
+              427
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              2.997658079625293,
+              0.0,
+              440134.23630315374,
+              0.0,
+              -2.997658079625293,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 62,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_sar/highres_sar_20251206_patch_000005.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "VV"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              427,
+              427
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              2.997658079625293,
+              0.0,
+              441414.23630315374,
+              0.0,
+              -2.997658079625293,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 10874,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_sar/highres_sar_20251206_patch_000003.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "VV"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              427,
+              427
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.0063831646843966324,
+        "max": 0.2099927281960845
+      }
+    },
+    "highres_sar_haidian_mask": {
+      "referenced_files": 10874,
+      "scanned_files": 10874,
+      "scanned_bytes": 14535155,
+      "metadata_variant_count": 318,
+      "metadata_variant_examples": [
+        {
+          "count": 62,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_sar/highres_sar_20251206_patch_000003_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              427,
+              427
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              2.997658079625293,
+              0.0,
+              438854.23630315374,
+              0.0,
+              -2.997658079625293,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 62,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_sar/highres_sar_20251206_patch_000004_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              427,
+              427
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              2.997658079625293,
+              0.0,
+              440134.23630315374,
+              0.0,
+              -2.997658079625293,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 62,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_sar/highres_sar_20251206_patch_000005_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              427,
+              427
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              2.997658079625293,
+              0.0,
+              441414.23630315374,
+              0.0,
+              -2.997658079625293,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 10874,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/highres_sar/highres_sar_20251206_patch_000003_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                256,
+                256
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              427,
+              427
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.00608719663241601,
+        "max": 0.21021531336009502
+      }
+    },
+    "landcover": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 665540,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_landcover/masks/osm_landcover_20230101_patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_landcover/masks/osm_landcover_20230101_patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_landcover/masks/osm_landcover_20230101_patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_landcover/masks/osm_landcover_20230101_patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.005319313833024353,
+        "max": 0.020334557630121708
+      }
+    },
+    "landsat": {
+      "referenced_files": 3558,
+      "scanned_files": 3558,
+      "scanned_bytes": 1286014288,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 12,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/landsat/landsat_20251206_patch_000214.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "blue",
+              "green",
+              "red",
+              "nir08",
+              "swir16",
+              "swir22",
+              "qa_pixel"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              7,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              424774.23630315374,
+              0.0,
+              -10.0,
+              4435763.021413146
+            ],
+            "units": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "count": 12,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/landsat/landsat_20251206_patch_000215.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "blue",
+              "green",
+              "red",
+              "nir08",
+              "swir16",
+              "swir22",
+              "qa_pixel"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              7,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              426054.23630315374,
+              0.0,
+              -10.0,
+              4435763.021413146
+            ],
+            "units": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "count": 12,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/landsat/landsat_20251206_patch_000236.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "blue",
+              "green",
+              "red",
+              "nir08",
+              "swir16",
+              "swir22",
+              "qa_pixel"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              7,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              423494.23630315374,
+              0.0,
+              -10.0,
+              4437043.021413146
+            ],
+            "units": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 3558,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/landsat/landsat_20251206_patch_000114.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "blue",
+              "green",
+              "red",
+              "nir08",
+              "swir16",
+              "swir22",
+              "qa_pixel"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              7,
+              128,
+              128
+            ],
+            "units": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.006071784756313371,
+        "max": 0.020010510459542274
+      }
+    },
+    "landsat_mask": {
+      "referenced_files": 3558,
+      "scanned_files": 3558,
+      "scanned_bytes": 1663773,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 12,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/landsat/landsat_20251206_patch_000214_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              424774.23630315374,
+              0.0,
+              -10.0,
+              4435763.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 12,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/landsat/landsat_20251206_patch_000215_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              426054.23630315374,
+              0.0,
+              -10.0,
+              4435763.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 12,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/landsat/landsat_20251206_patch_000236_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              423494.23630315374,
+              0.0,
+              -10.0,
+              4437043.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 3558,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/landsat/landsat_20251206_patch_000114_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.006430987655035963,
+        "max": 0.29569608625024557
+      }
+    },
+    "s1": {
+      "referenced_files": 7217,
+      "scanned_files": 7217,
+      "scanned_bytes": 860248274,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 30,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s1/s1_20251203_patch_000143.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "vv",
+              "vh"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0
+            ],
+            "shape": [
+              2,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              443974.23630315374,
+              0.0,
+              -10.0,
+              4430643.021413146
+            ],
+            "units": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "count": 30,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s1/s1_20251203_patch_000159.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "vv",
+              "vh"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0
+            ],
+            "shape": [
+              2,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              438854.23630315374,
+              0.0,
+              -10.0,
+              4431923.021413146
+            ],
+            "units": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "count": 30,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s1/s1_20251203_patch_000160.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "vv",
+              "vh"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0
+            ],
+            "shape": [
+              2,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              440134.23630315374,
+              0.0,
+              -10.0,
+              4431923.021413146
+            ],
+            "units": [
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 7217,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s1/s1_20251203_patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "vv",
+              "vh"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0
+            ],
+            "shape": [
+              2,
+              128,
+              128
+            ],
+            "units": [
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.006035864906527749,
+        "max": 0.023701341822743416
+      }
+    },
+    "s1_mask": {
+      "referenced_files": 7217,
+      "scanned_files": 7217,
+      "scanned_bytes": 3066834,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 30,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s1/s1_20251203_patch_000143_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              443974.23630315374,
+              0.0,
+              -10.0,
+              4430643.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 30,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s1/s1_20251203_patch_000159_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              438854.23630315374,
+              0.0,
+              -10.0,
+              4431923.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 30,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s1/s1_20251203_patch_000160_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              440134.23630315374,
+              0.0,
+              -10.0,
+              4431923.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 7217,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s1/s1_20251203_patch_000000_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.008062275123737419,
+        "max": 0.3389227008447051
+      }
+    },
+    "s2": {
+      "referenced_files": 2519,
+      "scanned_files": 2519,
+      "scanned_bytes": 600385346,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 12,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s2/s2_20251204_patch_000188.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "B02",
+              "B03",
+              "B04",
+              "B05",
+              "B06",
+              "B07",
+              "B08",
+              "B8A",
+              "B09",
+              "B11",
+              "B12",
+              "SCL"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              12,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              446534.23630315374,
+              0.0,
+              -10.0,
+              4433203.021413146
+            ],
+            "units": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "count": 12,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s2/s2_20251207_patch_000124.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "B02",
+              "B03",
+              "B04",
+              "B05",
+              "B06",
+              "B07",
+              "B08",
+              "B8A",
+              "B09",
+              "B11",
+              "B12",
+              "SCL"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              12,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              440134.23630315374,
+              0.0,
+              -10.0,
+              4429363.021413146
+            ],
+            "units": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "count": 12,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s2/s2_20251207_patch_000166.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "B02",
+              "B03",
+              "B04",
+              "B05",
+              "B06",
+              "B07",
+              "B08",
+              "B8A",
+              "B09",
+              "B11",
+              "B12",
+              "SCL"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              12,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              447814.23630315374,
+              0.0,
+              -10.0,
+              4431923.021413146
+            ],
+            "units": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 2519,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s2/s2_20251202_patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              "B02",
+              "B03",
+              "B04",
+              "B05",
+              "B06",
+              "B07",
+              "B08",
+              "B8A",
+              "B09",
+              "B11",
+              "B12",
+              "SCL"
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "interleaving": "Interleaving.pixel",
+            "nodata": 0.0,
+            "offsets": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scales": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shape": [
+              12,
+              128,
+              128
+            ],
+            "units": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.010919113209417127,
+        "max": 0.028362156823277473
+      }
+    },
+    "s2_mask": {
+      "referenced_files": 2519,
+      "scanned_files": 2519,
+      "scanned_bytes": 1261308,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 12,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s2/s2_20251204_patch_000188_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              446534.23630315374,
+              0.0,
+              -10.0,
+              4433203.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 12,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s2/s2_20251207_patch_000124_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              440134.23630315374,
+              0.0,
+              -10.0,
+              4429363.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 12,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s2/s2_20251207_patch_000166_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              447814.23630315374,
+              0.0,
+              -10.0,
+              4431923.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 2519,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/patches/s2/s2_20251202_patch_000000_mask.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                128,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": null,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.010288183714524533,
+        "max": 0.023812443017959595
+      }
+    },
+    "semantic:haidian_osm_agriculture": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 173268,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_agriculture/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_agriculture/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_agriculture/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_agriculture/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.008838449436007067,
+        "max": 0.019322589971125126
+      }
+    },
+    "semantic:haidian_osm_building": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 276336,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_building/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_building/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_building/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_building/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.008363483889843338,
+        "max": 0.01415982749313116
+      }
+    },
+    "semantic:haidian_osm_commercial": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 178910,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_commercial/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_commercial/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_commercial/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_commercial/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.008344587543979287,
+        "max": 0.015471572056412697
+      }
+    },
+    "semantic:haidian_osm_construction": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 172450,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_construction/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_construction/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_construction/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_construction/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.009285782102961094,
+        "max": 0.022621489129960537
+      }
+    },
+    "semantic:haidian_osm_green": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 229413,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_green/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_green/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_green/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_green/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.009345801509334705,
+        "max": 0.018626735545694828
+      }
+    },
+    "semantic:haidian_osm_industrial": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 164806,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_industrial/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_industrial/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_industrial/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_industrial/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.009535925474483519,
+        "max": 0.021897668950259686
+      }
+    },
+    "semantic:haidian_osm_major_road": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 233600,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_major_road/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_major_road/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_major_road/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_major_road/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.009822709878790192,
+        "max": 0.017579815350472927
+      }
+    },
+    "semantic:haidian_osm_minor_road": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 351425,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_minor_road/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_minor_road/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_minor_road/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_minor_road/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.009244798755389638,
+        "max": 0.01672971621155739
+      }
+    },
+    "semantic:haidian_osm_path_walk": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 294106,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_path_walk/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_path_walk/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_path_walk/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_path_walk/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.009383179931319319,
+        "max": 0.014743593521416187
+      }
+    },
+    "semantic:haidian_osm_playground": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 162159,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_playground/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_playground/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_playground/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_playground/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.00907805259921588,
+        "max": 0.021223017014563084
+      }
+    },
+    "semantic:haidian_osm_rail": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 165572,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_rail/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_rail/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_rail/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_rail/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.009342814481351524,
+        "max": 0.01651499606668949
+      }
+    },
+    "semantic:haidian_osm_residential": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 196116,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_residential/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_residential/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_residential/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_residential/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.008984812581911684,
+        "max": 0.017970990389585495
+      }
+    },
+    "semantic:haidian_osm_water": {
+      "referenced_files": 320,
+      "scanned_files": 320,
+      "scanned_bytes": 193605,
+      "metadata_variant_count": 320,
+      "metadata_variant_examples": [
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_water/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              435014.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_water/masks/patch_000001.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              436294.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        },
+        {
+          "count": 1,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_water/masks/patch_000002.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "tags": {
+              "AREA_OR_POINT": "Area"
+            },
+            "transform": [
+              10.0,
+              0.0,
+              437574.23630315374,
+              0.0,
+              -10.0,
+              4416563.021413146
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "layout_variants": [
+        {
+          "count": 320,
+          "example": "/tmp/xuannv_p10c_local_tiff_phase1_32_v1/processed/haidian/labels/osm_water/masks/patch_000000.tif",
+          "metadata": {
+            "block_shapes": [
+              [
+                64,
+                128
+              ]
+            ],
+            "compression": "Compression.deflate",
+            "crs": "EPSG:32650",
+            "descriptions": [
+              null
+            ],
+            "driver": "GTiff",
+            "dtypes": [
+              "uint8"
+            ],
+            "interleaving": "Interleaving.band",
+            "nodata": 0.0,
+            "offsets": [
+              0.0
+            ],
+            "scales": [
+              1.0
+            ],
+            "shape": [
+              1,
+              128,
+              128
+            ],
+            "units": [
+              null
+            ]
+          }
+        }
+      ],
+      "read_latency_seconds": {
+        "mean": 0.009015627595363184,
+        "max": 0.01752330083400011
+      }
+    }
+  },
+  "errors": [],
+  "_env": {
+    "timestamp": "2026-08-20 12:06:16",
+    "hostname": "app-d4b431c2367944958ca9d6cdf6706a8f-5bf98df6bf-4fvqk",
+    "pid": 3725836,
+    "python": "3.10.20",
+    "platform": "Linux-4.18.0-425.3.1.el8.x86_64-x86_64-with-glibc2.35",
+    "torch": "2.13.0+cu126",
+    "cuda_available": true,
+    "cuda": "12.6",
+    "device_count": 8,
+    "device_name": "NVIDIA A800-SXM4-80GB",
+    "bf16_supported": true
+  }
+}

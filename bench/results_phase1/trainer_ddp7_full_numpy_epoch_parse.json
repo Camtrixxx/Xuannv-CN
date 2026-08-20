@@ -1,0 +1,85 @@
+{
+  "log": "/tmp/xuannv_bench_phase1_full_numpy/train_20260820_121835.log",
+  "crashed": false,
+  "info": {
+    "world_size": 7,
+    "batch_size": 3,
+    "num_workers": 2,
+    "total_patches": 320,
+    "epochs": 1
+  },
+  "world_size": 7,
+  "steps_per_epoch": 10,
+  "phases": {
+    "total": {
+      "median": 0.63,
+      "mean": 0.61625,
+      "min": 0.58,
+      "max": 0.65,
+      "p90": 0.65,
+      "n": 8
+    },
+    "loader": {
+      "median": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p90": 0.0,
+      "n": 8
+    },
+    "h2d": {
+      "median": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p90": 0.0,
+      "n": 8
+    },
+    "fwd": {
+      "median": 0.21,
+      "mean": 0.21,
+      "min": 0.21,
+      "max": 0.21,
+      "p90": 0.21,
+      "n": 8
+    },
+    "loss": {
+      "median": 0.01,
+      "mean": 0.01,
+      "min": 0.01,
+      "max": 0.01,
+      "p90": 0.01,
+      "n": 8
+    },
+    "bwd": {
+      "median": 0.41,
+      "mean": 0.39499999999999996,
+      "min": 0.36,
+      "max": 0.43,
+      "p90": 0.43,
+      "n": 8
+    }
+  },
+  "timing_valid_for_bottleneck_classification": true,
+  "timing_issues": [],
+  "first_step_penalty_s": 2.35,
+  "jitter_p90_over_median": 1.0317460317460319,
+  "throughput_samples_per_s": 33.333333333333336,
+  "epoch_times_s": [
+    8.8
+  ],
+  "epoch_estimate_s": null,
+  "_env": {
+    "timestamp": "2026-08-20 12:19:29",
+    "hostname": "app-d4b431c2367944958ca9d6cdf6706a8f-5bf98df6bf-4fvqk",
+    "pid": 3729784,
+    "python": "3.10.20",
+    "platform": "Linux-4.18.0-425.3.1.el8.x86_64-x86_64-with-glibc2.35",
+    "torch": "2.13.0+cu126",
+    "cuda_available": true,
+    "cuda": "12.6",
+    "device_count": 8,
+    "device_name": "NVIDIA A800-SXM4-80GB",
+    "bf16_supported": true
+  }
+}

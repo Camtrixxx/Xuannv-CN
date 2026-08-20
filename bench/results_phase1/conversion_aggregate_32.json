@@ -1,0 +1,8 @@
+{
+  "format_version": "p10c_numpy_cache_v1",
+  "patch_count": 32,
+  "elapsed_seconds": 791.0356171382591,
+  "cache_bytes": 2216408838,
+  "source_sha256_enabled": false,
+  "source_storage": "fuse.quarkfs_client"
+}
