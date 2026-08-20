@@ -84,6 +84,9 @@ class P10CManifestDataset(Dataset):
             name: Path(path) for name, path in cfg.data.supervised_label_roots.items()
         }
         self.statistics = self._load_statistics(Path(cfg.data.stats_dir))
+        self._sample_continuous_cache: dict[
+            tuple[str, str], tuple[torch.Tensor, torch.Tensor]
+        ] = {}
 
         start_date = self.months[0].replace("-", "") + "01"
         end_year, end_month = map(int, self.months[-1].split("-"))
@@ -128,9 +131,11 @@ class P10CManifestDataset(Dataset):
             raise ValueError(f"无法从文件名解析日期: {path}")
         return match.group(1)
 
-    def _files_by_month(self, paths: list[str]) -> dict[str, list[str]]:
+    def _files_by_month(self, paths: list[str] | None) -> dict[str, list[str]]:
         grouped = {month: [] for month in self.months}
-        for path in paths:
+        # manifest 中某些 patch 的源可能是 null（该源无可用影像），
+        # 此时按空列表处理：下游会把该源整体标记为 invalid。
+        for path in paths or []:
             date_text = self._date_from_path(path)
             month = f"{date_text[:4]}-{date_text[4:6]}"
             if month in grouped:
@@ -160,6 +165,10 @@ class P10CManifestDataset(Dataset):
         return int(value)
 
     def _load_continuous(self, source: str, relative_path: str) -> tuple[torch.Tensor, torch.Tensor]:
+        cache_key = (source, relative_path)
+        cached = self._sample_continuous_cache.get(cache_key)
+        if cached is not None:
+            return cached
         size = self._size_for_source(source)
         path = self._absolute_path(relative_path)
         data = self._read(path, size)
@@ -170,7 +179,9 @@ class P10CManifestDataset(Dataset):
         normalized = np.clip((data - mean) / std, -6.0, 6.0)
         normalized = np.nan_to_num(normalized, nan=0.0, posinf=6.0, neginf=-6.0)
         normalized[:, ~mask] = 0.0
-        return torch.from_numpy(normalized), torch.from_numpy(mask)
+        result = torch.from_numpy(normalized), torch.from_numpy(mask)
+        self._sample_continuous_cache[cache_key] = result
+        return result
 
     def _load_monthly_source(
         self,
@@ -229,6 +240,7 @@ class P10CManifestDataset(Dataset):
         return torch.stack(labels)
 
     def __getitem__(self, index: int) -> dict:
+        self._sample_continuous_cache = {}
         record = self.records[index]
         patch_id = record["patch_id"]
         source_frames: list[torch.Tensor] = []
@@ -263,6 +275,7 @@ class P10CManifestDataset(Dataset):
             if candidates:
                 relative_path = random.choice(candidates) if self.training else candidates[-1]
                 target, valid_pixels = self._load_continuous(source, relative_path)
+                target = target.clone()
                 target[:, ~valid_pixels] = float("nan")
                 date_text = self._date_from_path(relative_path)
                 target_month = f"{date_text[:4]}-{date_text[4:6]}"

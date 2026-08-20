@@ -20,6 +20,7 @@ class ExperimentConfig:
 class DataConfig:
     dataset_type: str = "harbin_patches"
     manifest_path: str = ""
+    numpy_cache_root: str = ""
     stats_dir: str = ""
     data_root: str = ""
     batch_size: int = 2
@@ -157,6 +158,7 @@ class ModelConfig:
 @dataclass
 class TrainingConfig:
     epochs: int = 400
+    benchmark_sync: bool = False
     max_steps_per_epoch: int | None = None
     gradient_accumulation_steps: int = 1
     lr: float = 5e-5
