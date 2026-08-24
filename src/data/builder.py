@@ -94,6 +94,11 @@ def build_dataloader(
         else 0
     )
     use_multires = getattr(cfg.data, "use_multires", False)
+    # prefetch_factor 仅在有 worker 时可传；每 worker 预取的 batch 数。
+    # 聚合 NPY 路径下 loader 已不是瓶颈，这里保留可调以便全国尺度复测。
+    loader_kwargs: dict = {}
+    if num_workers > 0:
+        loader_kwargs["prefetch_factor"] = getattr(cfg.data, "prefetch_factor", 2)
     return DataLoader(
         dataset,
         batch_size=cfg.data.batch_size,
@@ -108,4 +113,5 @@ def build_dataloader(
             not in {"p10c_manifest", "p10c_numpy", "p10c_numpy_per_file"}
         ),
         collate_fn=multires_collate_fn if use_multires else None,
+        **loader_kwargs,
     )

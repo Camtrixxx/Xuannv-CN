@@ -25,6 +25,8 @@ class DataConfig:
     data_root: str = ""
     batch_size: int = 2
     num_workers: int = 4
+    # 每个 worker 预取的 batch 数（num_workers>0 时生效）
+    prefetch_factor: int = 2
     image_size: int = 128
     max_frames: int = 32
     num_samples: int = 424
