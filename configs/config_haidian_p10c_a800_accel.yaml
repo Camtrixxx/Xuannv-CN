@@ -1,0 +1,51 @@
+# 海淀 P10C — A800 加速版配置
+#
+# 继承同事的 config_haidian_p10c_a800.yaml，只覆盖加速相关字段。
+# 模型结构（维度、层数、per-source stem stride、bottleneck）完全不动：
+# 这里所有开关都不改变参数量与 state_dict 键，海淀已有 checkpoint 仍可加载。
+#
+# 加速项来源：/data/heyuhang/yajiang-aef/docs/experiments/v1.2_training_acceleration.md
+# 数据侧结论来源：docs/TRAIN_ACCELERATION_PHASE1_RESULTS_20260820.md
+#
+# 用法（必须在 tmux 中运行，不要用 nohup —— 断连会杀掉 torchrun 的子进程）:
+#   torchrun --nproc_per_node=8 scripts/train/train.py \
+#       --config configs/config_haidian_p10c_a800_accel.yaml
+
+_base_: config_haidian_p10c_a800.yaml
+
+experiment:
+  name: exp_haidian_p10c_a800_accel
+  output_dir: /data/heyuhang/xuannv/outputs/exp_haidian_p10c_a800_accel
+
+data:
+  # 数据侧：切到 Phase 1 验证过的聚合 NPY 缓存（逐元素等价，320/320 patch）。
+  # ⚠️ numpy_cache_root 当前指向 /tmp，仅适用于本机短期验证。
+  #    正式长训前必须迁到持久化本地盘（Phase 2 任务 1），/tmp 会被系统清理。
+  dataset_type: p10c_numpy
+  numpy_cache_root: /tmp/xuannv_p10c_numpy_full_local_v1
+  # Phase 1 的 7 卡扫描显示 worker=2 长尾最小；8 worker 是原始 TIFF 时代的遗留。
+  # ⚠️ 该值基于 320 patch 暖 page cache 得出，全国尺度必须重测。
+  num_workers: 2
+
+model:
+  # A800 80GB 显存充裕：关闭 checkpoint 换 20.8% 速度（8.29 → 18.39 GiB）
+  gradient_checkpointing: false
+  # SDPA 替换手写 QKV+softmax。等价性已验证：15/15 项通过，max|diff| 1.6e-06
+  # 复现: python scripts/bench/check_sdpa_equivalence.py --config <此文件>
+  fast_attention: true
+
+training:
+  # TF32 是 A800 上最大的单项收益（雅江实测 3.10x）
+  allow_tf32: true
+  cudnn_benchmark: true
+  # torch.compile 必须包在 DDP 内层。
+  # ⚠️ mode 必须是 default：max-autotune-no-cudagraphs 在本机 8 卡并发下会在
+  #    inductor select_algorithm 阶段 SIGSEGV（已复现两次，与 dynamic 无关）。
+  # ⚠️ compile_dynamic 必须是 false：month dropout 使有效帧数 T 逐 batch 变化，
+  #    动态形状路径会在 STPBlock 跨尺度交换处触发 inductor 符号推导失败
+  #    （AssertionError: For 30*s31, expected [s31] to have been codegen-ed）。
+  # 首次编译约 72s（含 8 卡），之后走 inductor 缓存。
+  compile: true
+  compile_mode: default
+  compile_dynamic: false
+  channels_last_1x1_conv: true
