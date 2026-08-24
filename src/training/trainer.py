@@ -43,6 +43,12 @@ from src.training.losses import (
 )
 from src.training.memory_bank import EmbeddingMemoryBank
 from src.training.optimizer import build_optimizer, build_scheduler, get_cosine_lr
+from src.utils.accel import (
+    apply_channels_last_1x1,
+    configure_backend,
+    maybe_compile,
+    unwrap_model,
+)
 from src.utils.device import empty_cache, set_device
 
 
@@ -207,25 +213,59 @@ class DDPv13Trainer:
         self.world_size = dist.get_world_size() if dist.is_initialized() else 1
         self.global_rank = dist.get_rank() if dist.is_initialized() else 0
 
+        # ★ 计算侧加速开关：训练入口通常已设置过；这里兜底，保证
+        #   直接构造 Trainer 的 benchmark/eval 脚本也能拿到 TF32。
+        configure_backend(
+            device_type,
+            allow_tf32=getattr(cfg.training, "allow_tf32", True),
+            cudnn_benchmark=getattr(cfg.training, "cudnn_benchmark", True),
+        )
+
         # Student 模型
-        self.model = AEFModel(cfg).to(self.device)
+        # self.core 始终指向未包装的 AEFModel。compile 会把模型套进
+        # OptimizedModule，使 self.model.module 不再可用，因此所有需要访问
+        # 真实子模块（bottleneck / named_parameters / state_dict）的地方
+        # 统一走 self.core。
+        self.core = AEFModel(cfg).to(self.device)
+
+        # 1x1 conv 转 channels_last，必须在 DDP 包装前
+        if getattr(cfg.training, "channels_last_1x1_conv", True) and device_type == "cuda":
+            n_conv = apply_channels_last_1x1(self.core)
+            if self.global_rank == 0:
+                print(f"[Trainer] channels_last applied to {n_conv} 1x1 conv weights")
+
+        # torch.compile 必须在 DDP 包装前（保留 DDPOptimizer 的通信/计算重叠）
+        compiled = maybe_compile(
+            self.core,
+            enabled=getattr(cfg.training, "compile", False) and device_type == "cuda",
+            mode=getattr(cfg.training, "compile_mode", "max-autotune-no-cudagraphs"),
+            dynamic=getattr(cfg.training, "compile_dynamic", False),
+            verbose=(self.global_rank == 0),
+        )
+
         find_unused = getattr(cfg.training, 'find_unused_parameters', True)
         ddp_device_ids = [local_rank] if device_type in {"cuda", "npu"} else None
         self.model = DistributedDataParallel(
-            self.model,
+            compiled,
             device_ids=ddp_device_ids,
             find_unused_parameters=find_unused,
         )
+        # 回归防护：包装顺序一旦被改动（例如误写成 compile(DDP(m))），
+        # state_dict 的键会多出前缀，而 strict=False 会静默不加载任何参数。
+        assert unwrap_model(self.model) is self.core, (
+            "模型包装顺序异常：unwrap_model(self.model) 未回到 self.core，"
+            "checkpoint 会静默写坏，请检查 compile/DDP 顺序"
+        )
 
         # EMA Teacher
-        self.teacher = copy.deepcopy(self.model.module)
+        self.teacher = copy.deepcopy(self.core)
         self.teacher.eval()
         for p in self.teacher.parameters():
             p.requires_grad = False
         self.teacher_momentum = getattr(cfg.training, "teacher_momentum", 0.996)
 
         # 优化器
-        self.optimizer = build_optimizer(self.model.module, cfg)
+        self.optimizer = build_optimizer(self.core, cfg)
         self.scheduler = build_scheduler(self.optimizer, cfg)
 
         # A800/910B 均原生支持 BF16；仅 FP16 需要 GradScaler。
@@ -273,7 +313,7 @@ class DDPv13Trainer:
     @torch.no_grad()
     def update_teacher(self) -> None:
         m = self.teacher_momentum
-        for p_t, p_s in zip(self.teacher.parameters(), self.model.module.parameters()):
+        for p_t, p_s in zip(self.teacher.parameters(), self.core.parameters()):
             p_t.data.mul_(m).add_(p_s.data, alpha=1 - m)
 
     def _all_gather_diff(self, tensor: torch.Tensor) -> torch.Tensor:
@@ -312,10 +352,10 @@ class DDPv13Trainer:
         warmup_ep = getattr(t, 'distill_projector_warmup_epochs', 0)
         if warmup_ep > 0:
             if epoch < warmup_ep:
-                for name, p in self.model.module.named_parameters():
+                for name, p in self.core.named_parameters():
                     p.requires_grad_('distill_head' in name)
             elif epoch == warmup_ep:
-                for p in self.model.module.parameters():
+                for p in self.core.parameters():
                     p.requires_grad_(True)
                 if self.global_rank == 0:
                     print(f'[Distill Stage2] epoch={epoch}: backbone 解冻，进入全量微调')
@@ -325,7 +365,7 @@ class DDPv13Trainer:
 
         # Kappa
         kappa = getattr(t, 'kappa_start', 0.0) or getattr(self.cfg.model, 'vmf_kappa', 2000.0)
-        self.model.module.bottleneck.kappa = kappa
+        self.core.bottleneck.kappa = kappa
         self.teacher.bottleneck.kappa = kappa
 
         # ★ v40: Curriculum Learning — 先推散(epoch 0~N)，后注入语义(epoch N+)
@@ -867,7 +907,7 @@ class DDPv13Trainer:
             orth_w = getattr(t, 'orthogonality_weight', 0.0)
             orth = torch.tensor(0.0, device=self.device)
             if orth_w > 0:
-                orth = bottleneck_orthogonality_loss(self.model.module.bottleneck.to_embedding.weight)
+                orth = bottleneck_orthogonality_loss(self.core.bottleneck.to_embedding.weight)
 
             # V35: AEF Batch Rotation Uniformity Loss
             aef_uniform_w = getattr(t, 'aef_batch_uniformity_weight', 0.0)
@@ -1214,7 +1254,7 @@ class DDPv13Trainer:
             path = self.output_dir / f"epoch_{epoch}.pt"
         torch.save({
             "epoch": epoch,
-            "model_state_dict": self.model.module.state_dict(),
+            "model_state_dict": self.core.state_dict(),
             "optimizer_state_dict": self.optimizer.state_dict(),
             "scheduler_state_dict": self.scheduler.state_dict() if self.scheduler is not None else {},
             "scaler_state_dict": self.scaler.state_dict() if self.scaler is not None else {},
@@ -1244,12 +1284,12 @@ class DDPv13Trainer:
 
     def load_checkpoint(self, path: str) -> int:
         ckpt = torch.load(path, map_location=self.device, weights_only=True)
-        missing, unexpected = self.model.module.load_state_dict(ckpt["model_state_dict"], strict=False)
+        missing, unexpected = self.core.load_state_dict(ckpt["model_state_dict"], strict=False)
         if missing and self.global_rank == 0:
             print(f"[load_checkpoint] Missing keys: {len(missing)}")
         if unexpected and self.global_rank == 0:
             print(f"[load_checkpoint] Unexpected keys: {len(unexpected)}")
-        self.teacher = copy.deepcopy(self.model.module)
+        self.teacher = copy.deepcopy(self.core)
         self.teacher.eval()
         for p in self.teacher.parameters():
             p.requires_grad = False
@@ -1281,14 +1321,14 @@ class DDPv13Trainer:
         用途：跨域迁移学习（哈尔滨→海淀），保留权重、丢弃训练进度，从 epoch 0 开始。
         """
         ckpt = torch.load(path, map_location=self.device, weights_only=False)
-        missing, unexpected = self.model.module.load_state_dict(
+        missing, unexpected = self.core.load_state_dict(
             ckpt["model_state_dict"], strict=False
         )
         if self.global_rank == 0:
             print(f"[soft_restart] Loaded weights from {path}")
             print(f"[soft_restart] Missing: {len(missing)}, Unexpected: {len(unexpected)}")
         # 同步教师模型权重
-        self.teacher = copy.deepcopy(self.model.module)
+        self.teacher = copy.deepcopy(self.core)
         self.teacher.eval()
         for p in self.teacher.parameters():
             p.requires_grad = False
