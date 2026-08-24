@@ -329,6 +329,16 @@ class TrainingConfig:
     amp_dtype: str = "bfloat16"
     use_bf16: bool = True
     find_unused_parameters: bool = True
+    # ★ 加速开关（见 docs/TRAIN_ACCELERATION_PHASE2_*.md）
+    allow_tf32: bool = True
+    cudnn_benchmark: bool = True
+    compile: bool = False
+    # max-autotune-no-cudagraphs: DDP 下不能用纯 max-autotune（CUDA graph 捕获失败）
+    compile_mode: str = "max-autotune-no-cudagraphs"
+    # dynamic=False 是必需项：month dropout 使 T 变化，Dynamo 的动态形状路径
+    # 会在 STPBlock 跨尺度交换处触发 inductor 符号推导失败。详见 accel.py。
+    compile_dynamic: bool = False
+    channels_last_1x1_conv: bool = True
 
 
 @dataclass

@@ -35,6 +35,7 @@ torch.set_num_threads(4)
 from src.config import load_config
 from src.data.builder import build_dataloader
 from src.training.trainer import DDPv13Trainer
+from src.utils.accel import configure_backend
 from src.utils.device import distributed_backend, resolve_device_type, set_device
 
 
@@ -89,6 +90,15 @@ def main():
     world_size = dist.get_world_size()
 
     cfg = load_config(args.config)
+
+    # ★ 计算侧加速开关：必须在建模型/首次 matmul 之前设置
+    accel_flags = configure_backend(
+        device_type,
+        allow_tf32=getattr(cfg.training, "allow_tf32", True),
+        cudnn_benchmark=getattr(cfg.training, "cudnn_benchmark", True),
+        verbose=(global_rank == 0),
+    )
+
     # 时间戳由 rank 0 生成后广播，确保所有 rank 使用同一文件名
     from datetime import datetime
     ts_tensor = torch.zeros(15, dtype=torch.uint8, device=device)
@@ -136,6 +146,14 @@ def main():
         logger.Print(f"  Source recon weights: {src_weights}")
         logger.Print(f"  Embedding dim: {getattr(cfg.model, 'embedding_dim', 128)}")
         logger.Print(f"  VMF kappa: {getattr(cfg.model, 'vmf_kappa', 2000.0)}")
+        logger.Print("-" * 70)
+        logger.Print(f"  [Accel] TF32: {accel_flags['allow_tf32']}")
+        logger.Print(f"  [Accel] cudnn.benchmark: {accel_flags['cudnn_benchmark']}")
+        logger.Print(f"  [Accel] AMP: {getattr(cfg.training, 'amp', True)} ({getattr(cfg.training, 'amp_dtype', 'bfloat16')})")
+        logger.Print(f"  [Accel] torch.compile: {getattr(cfg.training, 'compile', False)} (mode={getattr(cfg.training, 'compile_mode', 'n/a')})")
+        logger.Print(f"  [Accel] fast_attention (SDPA): {getattr(cfg.model, 'fast_attention', True)}")
+        logger.Print(f"  [Accel] gradient_checkpointing: {getattr(cfg.model, 'gradient_checkpointing', True)}")
+        logger.Print(f"  [Accel] channels_last_1x1_conv: {getattr(cfg.training, 'channels_last_1x1_conv', True)}")
         logger.Print("=" * 70)
 
     # DataLoader
