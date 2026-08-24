@@ -127,11 +127,12 @@ class SpaceOperator(nn.Module):
     内部: permute -> [B*T, H*W, C] -> LayerNorm + QKV + MHA + MLP -> permute 回来
     """
 
-    def __init__(self, dim: int = 1024, num_heads: int = 8) -> None:
+    def __init__(self, dim: int = 1024, num_heads: int = 8, fast_attention: bool = True) -> None:
         super().__init__()
         self.dim = dim
         self.num_heads = num_heads
         self.head_dim = dim // num_heads
+        self.fast_attention = fast_attention
         assert self.head_dim * num_heads == dim, f"dim={dim} must be divisible by num_heads={num_heads}"
 
         self.norm1 = nn.LayerNorm(dim)
@@ -169,9 +170,15 @@ class SpaceOperator(nn.Module):
         q, k, v = qkv[0], qkv[1], qkv[2]
 
         # Scaled dot-product attention
-        scores = torch.matmul(q, k.transpose(-2, -1)) / (self.head_dim ** 0.5)
-        attn = torch.softmax(scores, dim=-1)
-        out = torch.matmul(attn, v)
+        if self.fast_attention:
+            # SDPA 走 FlashAttention/mem-efficient kernel，不materialize
+            # [B*T, heads, HW, HW] 的注意力矩阵——这是显存的主要来源。
+            # 无 mask，数学上与下面的手写分支等价。
+            out = F.scaled_dot_product_attention(q, k, v)
+        else:
+            scores = torch.matmul(q, k.transpose(-2, -1)) / (self.head_dim ** 0.5)
+            attn = torch.softmax(scores, dim=-1)
+            out = torch.matmul(attn, v)
 
         # [B*T, num_heads, H*W, head_dim] -> [B*T, H*W, C]
         out = out.permute(0, 2, 1, 3).reshape(B * T, H * W, C)
@@ -194,11 +201,12 @@ class TimeOperator(nn.Module):
     内部: 加 sinusoidal 时间编码 -> permute -> [B*H*W, T, C] -> MHA + MLP
     """
 
-    def __init__(self, dim: int = 512, num_heads: int = 8) -> None:
+    def __init__(self, dim: int = 512, num_heads: int = 8, fast_attention: bool = True) -> None:
         super().__init__()
         self.dim = dim
         self.num_heads = num_heads
         self.head_dim = dim // num_heads
+        self.fast_attention = fast_attention
         assert self.head_dim * num_heads == dim, f"dim={dim} must be divisible by num_heads={num_heads}"
 
         self.time_encoding = SinusoidalTimeEncoding(dim)
@@ -250,24 +258,36 @@ class TimeOperator(nn.Module):
         qkv = qkv.permute(2, 0, 3, 1, 4)
         q, k, v = qkv[0], qkv[1], qkv[2]
 
-        # Scaled dot-product attention
-        scores = torch.matmul(q, k.transpose(-2, -1)) / (self.head_dim ** 0.5)
-
         # Frame mask: 屏蔽无效帧作为 key（防止有效帧关注到零填充帧）
-        # scores: [B*H*W, num_heads, T_query, T_key]
+        # 原手写分支的语义有两层：
+        #   1. 无效帧的 key 置 -inf；
+        #   2. 若某 query 行的 key 全部无效，整行 score 置 0 → softmax 退化为
+        #      均匀分布，输出等于所有 v 的均值（而不是 NaN）。
+        # 这里把第 2 层前移到 mask 构造阶段：对全无效的样本直接放开全部 key，
+        # 数学结果与原实现一致，同时保证 SDPA 不会遇到整行 -inf 而吐 NaN。
+        key_mask = None
         if frame_mask is not None:
-            # frame_mask: [B, T] -> [B*H*W, 1, 1, T]（沿 key 维度屏蔽）
-            mask = frame_mask.unsqueeze(1)  # [B, 1, T]
-            mask = mask.repeat_interleave(H * W, dim=0)  # [B*H*W, 1, T]
-            mask = mask.unsqueeze(2)  # [B*H*W, 1, 1, T] ← key 维度，禁止关注无效帧
-            scores = scores.masked_fill(~mask, float('-inf'))
+            valid = frame_mask
+            # 无任何有效帧的样本 → 放开全部 key，等价于原来的"整行置 0"
+            valid = valid | ~valid.any(dim=-1, keepdim=True)  # [B, T]
+            # [B, T] -> [B*H*W, 1, 1, T]，沿 key 维广播到所有 head 与 query
+            key_mask = valid.unsqueeze(1).repeat_interleave(H * W, dim=0).unsqueeze(2)
 
-        # Softmax NaN 防护: 如果某行全 -inf, 替换为 0
-        scores_max = scores.max(dim=-1, keepdim=True).values
-        scores = torch.where(torch.isinf(scores_max), torch.zeros_like(scores), scores)
-
-        attn = torch.softmax(scores, dim=-1)
-        out = torch.matmul(attn, v)
+        if self.fast_attention:
+            attn_mask = None
+            if key_mask is not None:
+                # SDPA 用 additive mask：0 = 保留，-inf = 屏蔽。
+                # dtype 必须与 q 一致，否则 SDPA 会拒绝或回退到低效路径。
+                attn_mask = torch.zeros(
+                    key_mask.shape, dtype=q.dtype, device=q.device
+                ).masked_fill_(~key_mask, float("-inf"))
+            out = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
+        else:
+            scores = torch.matmul(q, k.transpose(-2, -1)) / (self.head_dim ** 0.5)
+            if key_mask is not None:
+                scores = scores.masked_fill(~key_mask, float('-inf'))
+            attn = torch.softmax(scores, dim=-1)
+            out = torch.matmul(attn, v)
 
         # [B*H*W, num_heads, T, head_dim] -> [B*H*W, T, C]
         out = out.permute(0, 2, 1, 3).reshape(B * H * W, T, C)
@@ -337,14 +357,15 @@ class STPBlock(nn.Module):
         time_dim: int = 512,
         precision_dim: int = 128,
         num_heads: int = 8,
+        fast_attention: bool = True,
     ) -> None:
         super().__init__()
         self.space_dim = space_dim
         self.time_dim = time_dim
         self.precision_dim = precision_dim
 
-        self.space_op = SpaceOperator(space_dim, num_heads)
-        self.time_op = TimeOperator(time_dim, num_heads)
+        self.space_op = SpaceOperator(space_dim, num_heads, fast_attention=fast_attention)
+        self.time_op = TimeOperator(time_dim, num_heads, fast_attention=fast_attention)
         self.precision_op = PrecisionOperator(precision_dim)
 
         # 6 方向跨尺度交换
@@ -455,6 +476,7 @@ class STPEncoder(nn.Module):
         num_heads: int = 8,
         use_checkpoint: bool = False,
         use_2d_pos_enc: bool = False,
+        fast_attention: bool = True,
     ) -> None:
         super().__init__()
         self.precision_dim = precision_dim
@@ -469,7 +491,8 @@ class STPEncoder(nn.Module):
 
         # STP blocks
         self.blocks = nn.ModuleList([
-            STPBlock(space_dim, time_dim, precision_dim, num_heads)
+            STPBlock(space_dim, time_dim, precision_dim, num_heads,
+                     fast_attention=fast_attention)
             for _ in range(num_blocks)
         ])
 

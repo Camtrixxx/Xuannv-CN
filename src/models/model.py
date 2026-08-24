@@ -96,6 +96,7 @@ class AEFModel(nn.Module):
             num_heads=m.num_heads,
             use_checkpoint=m.gradient_checkpointing,
             use_2d_pos_enc=getattr(m, 'use_2d_pos_enc', False),
+            fast_attention=getattr(m, 'fast_attention', True),
         )
 
         # 时间条件摘要

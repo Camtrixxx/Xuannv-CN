@@ -121,6 +121,10 @@ class ModelConfig:
     metadata_dim: int = 4
     num_sensor_types: int = 16
     gradient_checkpointing: bool = True
+    # ★ 加速: 用 F.scaled_dot_product_attention 替换手写 QKV+softmax
+    #   手写 MHA 原本为规避 Ascend NPU 的 _masked_softmax fallback；CUDA 上无此需要。
+    #   state_dict 键不变，可随时回退以排除数值变量。
+    fast_attention: bool = True
     per_source_decoders: bool = False
     decoder_hidden_mult: int = 1
     source_channels: dict = field(default_factory=dict)
