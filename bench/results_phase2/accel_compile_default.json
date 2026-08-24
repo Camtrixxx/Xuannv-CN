@@ -1,0 +1,27 @@
+{
+  "config": "configs/config_haidian_p10c_a800_accel.yaml",
+  "nproc": 8,
+  "steps": 12,
+  "warmup": 3,
+  "arms": [
+    {
+      "arm": "compile_default",
+      "overrides": {
+        "allow_tf32": true,
+        "cudnn_benchmark": true,
+        "amp": true,
+        "fast_attention": true,
+        "gradient_checkpointing": false,
+        "compile": true,
+        "channels_last_1x1_conv": true,
+        "compile_mode": "default"
+      },
+      "returncode": 1,
+      "wall_s": 336.0,
+      "log": "bench/results_phase2/accel_compile_default_runs/compile_default.log",
+      "n_steps_parsed": 14,
+      "n_steps_kept": 11,
+      "error_tail": "  traceback : Signal 15 (SIGTERM) received by PID 3840760\n[6]:\n  time      : 2026-08-20_16:30:40\n  host      : app-d4b431c2367944958ca9d6cdf6706a8f-5bf98df6bf-4fvqk\n  rank      : 6 (local_rank: 6)\n  exitcode  : -15 (pid: 3840761)  (SIGTERM)\n  error_file: <N/A>\n  traceback : Signal 15 (SIGTERM) received by PID 3840761\n[7]:\n  time      : 2026-08-20_16:30:40\n  host      : app-d4b431c2367944958ca9d6cdf6706a8f-5bf98df6bf-4fvqk\n  rank      : 7 (local_rank: 7)\n  exitcode  : -15 (pid: 3840762)  (SIGTERM)\n  error_file: <N/A>\n  traceback : Signal 15 (SIGTERM) received by PID 3840762\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-08-20_16:30:39\n  host      : app-d4b431c2367944958ca9d6cdf6706a8f-5bf98df6bf-4fvqk\n  rank      : 2 (local_rank: 2)\n  exitcode  : 1 (pid: 3840757) \n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================"
+    }
+  ]
+}

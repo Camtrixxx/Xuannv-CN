@@ -1,0 +1,71 @@
+{
+  "config": "configs/config_haidian_p10c_a800_accel.yaml",
+  "nproc": 8,
+  "steps": 12,
+  "warmup": 3,
+  "arms": [
+    {
+      "arm": "compile_default",
+      "overrides": {
+        "allow_tf32": true,
+        "cudnn_benchmark": true,
+        "amp": true,
+        "fast_attention": true,
+        "gradient_checkpointing": false,
+        "compile": true,
+        "channels_last_1x1_conv": true,
+        "compile_mode": "default"
+      },
+      "returncode": 0,
+      "wall_s": 241.9,
+      "log": "bench/results_phase2/accel_compile_static_runs/compile_default.log",
+      "n_steps_parsed": 14,
+      "n_steps_kept": 11,
+      "step_ms_p50": 320.0,
+      "step_ms_p90": 400.0,
+      "step_ms_jitter": 80.0,
+      "first_step_s": 72.4,
+      "loader_ms_p50": 0.0,
+      "loader_ms_p99": 0.0,
+      "fwd_ms_p50": 70.0,
+      "bwd_ms_p50": 230.0,
+      "loss_first": 0.579,
+      "loss_last": 0.513,
+      "losses": [
+        0.579,
+        0.655,
+        0.608,
+        0.542,
+        0.557,
+        0.576,
+        0.576,
+        0.569,
+        0.56,
+        0.554,
+        0.551,
+        0.559,
+        0.565,
+        0.513
+      ]
+    },
+    {
+      "arm": "compile",
+      "overrides": {
+        "allow_tf32": true,
+        "cudnn_benchmark": true,
+        "amp": true,
+        "fast_attention": true,
+        "gradient_checkpointing": false,
+        "compile": true,
+        "channels_last_1x1_conv": true,
+        "compile_mode": "max-autotune-no-cudagraphs"
+      },
+      "returncode": 1,
+      "wall_s": 1385.4,
+      "log": "bench/results_phase2/accel_compile_static_runs/compile.log",
+      "n_steps_parsed": 13,
+      "n_steps_kept": 10,
+      "error_tail": "  traceback : Signal 15 (SIGTERM) received by PID 3877682\n[6]:\n  time      : 2026-08-20_17:02:24\n  host      : app-d4b431c2367944958ca9d6cdf6706a8f-5bf98df6bf-4fvqk\n  rank      : 6 (local_rank: 6)\n  exitcode  : -15 (pid: 3877684)  (SIGTERM)\n  error_file: <N/A>\n  traceback : Signal 15 (SIGTERM) received by PID 3877684\n[7]:\n  time      : 2026-08-20_17:02:24\n  host      : app-d4b431c2367944958ca9d6cdf6706a8f-5bf98df6bf-4fvqk\n  rank      : 7 (local_rank: 7)\n  exitcode  : -15 (pid: 3877685)  (SIGTERM)\n  error_file: <N/A>\n  traceback : Signal 15 (SIGTERM) received by PID 3877685\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-08-20_17:02:24\n  host      : app-d4b431c2367944958ca9d6cdf6706a8f-5bf98df6bf-4fvqk\n  rank      : 5 (local_rank: 5)\n  exitcode  : -11 (pid: 3877683)  (SIGSEGV)\n  error_file: <N/A>\n  traceback : Signal 11 (SIGSEGV) received by PID 3877683\n============================================================"
+    }
+  ]
+}

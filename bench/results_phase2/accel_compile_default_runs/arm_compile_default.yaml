@@ -1,0 +1,24 @@
+# 自动生成 — arm=compile_default，勿手工编辑
+_base_: /data/heyuhang/xuannv/configs/config_haidian_p10c_a800_accel.yaml
+
+experiment:
+  name: bench_accel_compile_default
+  output_dir: bench/results_phase2/accel_compile_default_runs/compile_default
+
+model:
+  fast_attention: true
+  gradient_checkpointing: false
+
+training:
+  allow_tf32: true
+  cudnn_benchmark: true
+  amp: true
+  compile: true
+  channels_last_1x1_conv: true
+  compile_mode: default
+  benchmark_sync: true
+  max_steps_per_epoch: 15
+  epochs: 1
+  save_every: 100000
+  eval_every: 100000
+  full_eval_enabled: false

@@ -1,0 +1,23 @@
+# 自动生成 — arm=tf32，勿手工编辑
+_base_: /data/heyuhang/xuannv/configs/config_haidian_p10c_a800_accel.yaml
+
+experiment:
+  name: bench_accel_tf32
+  output_dir: bench/results_phase2/smoke_runs/tf32
+
+model:
+  fast_attention: false
+  gradient_checkpointing: true
+
+training:
+  allow_tf32: true
+  cudnn_benchmark: true
+  amp: false
+  compile: false
+  channels_last_1x1_conv: false
+  benchmark_sync: true
+  max_steps_per_epoch: 5
+  epochs: 1
+  save_every: 100000
+  eval_every: 100000
+  full_eval_enabled: false
