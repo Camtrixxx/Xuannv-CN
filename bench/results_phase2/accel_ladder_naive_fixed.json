@@ -1,0 +1,51 @@
+{
+  "config": "configs/config_haidian_p10c_a800_accel.yaml",
+  "nproc": 8,
+  "steps": 12,
+  "warmup": 3,
+  "arms": [
+    {
+      "arm": "naive",
+      "overrides": {
+        "allow_tf32": false,
+        "cudnn_benchmark": false,
+        "amp": false,
+        "fast_attention": false,
+        "gradient_checkpointing": true,
+        "compile": false,
+        "channels_last_1x1_conv": false
+      },
+      "returncode": 0,
+      "wall_s": 45.8,
+      "log": "bench/results_phase2/accel_ladder_naive_fixed_runs/naive.log",
+      "n_steps_parsed": 14,
+      "n_steps_kept": 11,
+      "step_ms_p50": 1640.0,
+      "step_ms_p90": 1680.0,
+      "step_ms_jitter": 40.0,
+      "first_step_s": 3.96,
+      "loader_ms_p50": 0.0,
+      "loader_ms_p99": 0.0,
+      "fwd_ms_p50": 480.0,
+      "bwd_ms_p50": 1150.0,
+      "loss_first": 0.579,
+      "loss_last": 0.513,
+      "losses": [
+        0.579,
+        0.655,
+        0.608,
+        0.542,
+        0.557,
+        0.576,
+        0.576,
+        0.569,
+        0.56,
+        0.554,
+        0.551,
+        0.559,
+        0.565,
+        0.513
+      ]
+    }
+  ]
+}

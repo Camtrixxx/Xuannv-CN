@@ -1,0 +1,29 @@
+{
+  "arm": "tf32_on",
+  "config": "configs/config_haidian_p10c_a800_accel.yaml",
+  "dims": {
+    "space_dim": 512,
+    "time_dim": 256,
+    "precision_dim": 128,
+    "stem_dim": 32,
+    "num_blocks": 6,
+    "num_heads": 8,
+    "batch_size": 3,
+    "max_frames": 6,
+    "grad_ckpt": true,
+    "fast_attention": false
+  },
+  "pass": "fwd+bwd",
+  "by_cat": {
+    "conv": 313.15839049999914,
+    "elementwise_other": 93.42023099999682,
+    "interp": 129.5688081249998,
+    "datamove": 12.756279125001624,
+    "matmul": 36.427340499996326,
+    "norm": 52.19894712500022,
+    "softmax": 0.9904455000012231,
+    "reduction": 10.12557587499965
+  },
+  "kernel_total_ms": 648.6460177499947,
+  "wall_ms": 665.0313981808722
+}
