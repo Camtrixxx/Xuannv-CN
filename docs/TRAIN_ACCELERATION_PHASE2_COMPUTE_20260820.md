@@ -1,6 +1,6 @@
 # 训练加速第二阶段：计算侧加速与朴素 DDP 对比
 
-**日期：** 2026-08-20
+**日期：** 2026-08-20（2026-08-24 修订：TF32 结论有误，见 §3.2）
 
 **分支：** `train-acceleration`
 
@@ -11,11 +11,13 @@
 
 ## 1. 结论摘要
 
-1. 8 卡累加式阶梯从 `naive` 的 830ms/step 降到 `compile` 的 320ms/step，**净加速 2.59 倍**，
-   全局吞吐从 28.9 sample/s 升到 75.0 sample/s。
-2. **TF32 在海淀结构上只有 1.12 倍，远低于雅江的 3.10 倍。** 原因是海淀模型显著更小
-   （`space_dim=512`、`num_blocks=6`），且基线本就开着 gradient checkpointing，
-   矩阵乘在总耗时中的占比低，TF32 可作用的空间小。雅江的倍率不能平移到海淀结构。
+1. 8 卡累加式阶梯从 `naive` 的 1640ms/step 降到 `compile` 的 320ms/step，**净加速 5.13 倍**，
+   全局吞吐从 14.6 sample/s 升到 75.0 sample/s。
+2. **TF32 在海淀的真实收益是 2.45x（单卡 kernel 时间）/ 2.40x（墙钟），不是最初记录的
+   1.12x。** 1.12x 是一个测量错误：`configure_backend` 漏了 else 分支，而
+   `torch.backends.cudnn.allow_tf32` 的 PyTorch 默认值是 **True**，所以 `naive`
+   对照组的卷积一直在跑 TF32。本模型 conv 占 kernel 时间 73.5%，基线因此已经吃掉
+   了 TF32 的绝大部分收益。详见 §3.2。
 3. 收益最大的单项是 **torch.compile（1.41x）**，其次是关闭 gradient checkpointing
    （1.22x）与 BF16 AMP（1.19x）。compile 把 forward 压掉 2.43 倍（170ms → 70ms）。
 4. `channels_last` 在 1x1 conv 上意外贡献了 1.11x（原预期为速度中性），推测来自
@@ -52,29 +54,109 @@
 
 | arm | 新增开关 | step p50 | 抖动 | forward | backward | sample/s | vs naive | 边际 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| naive | （全关，fp32） | 830ms | 60 | 240ms | 550ms | 28.92 | 1.00x | — |
-| tf32 | `allow_tf32` + `cudnn_benchmark` | 740ms | 50 | 220ms | 500ms | 32.43 | 1.12x | 1.122x |
-| amp | `amp: true` (bf16) | 620ms | 10 | 200ms | 400ms | 38.71 | 1.34x | 1.194x |
-| sdpa | `fast_attention: true` | 610ms | 50 | 200ms | 400ms | 39.34 | 1.36x | 1.016x |
-| nockpt | `gradient_checkpointing: false` | 500ms | 110 | 200ms | 280ms | 48.00 | 1.66x | 1.220x |
-| chanlast | `channels_last_1x1_conv` | 450ms | 130 | 170ms | 270ms | 53.33 | 1.84x | 1.111x |
-| compile | `compile: true` (default, static) | 320ms | 80 | 70ms | 230ms | 75.00 | **2.59x** | 1.406x |
+| naive | （全关，fp32） | 1640ms | 40 | 480ms | 1150ms | 14.63 | 1.00x | — |
+| tf32 | `allow_tf32` + `cudnn_benchmark` | 740ms | 50 | 220ms | 500ms | 32.43 | 2.22x | **2.216x** |
+| amp | `amp: true` (bf16) | 620ms | 10 | 200ms | 400ms | 38.71 | 2.65x | 1.194x |
+| sdpa | `fast_attention: true` | 610ms | 50 | 200ms | 400ms | 39.34 | 2.69x | 1.016x |
+| nockpt | `gradient_checkpointing: false` | 500ms | 110 | 200ms | 280ms | 48.00 | 3.28x | 1.220x |
+| chanlast | `channels_last_1x1_conv` | 450ms | 130 | 170ms | 270ms | 53.33 | 3.64x | 1.111x |
+| compile | `compile: true` (default, static) | 320ms | 80 | 70ms | 230ms | 75.00 | **5.13x** | 1.406x |
 
 各档 loader p50 与 p99 均为 0.00ms（低于日志分辨率），首步耗时 3.10s（naive，无编译）
 到 44.04s（chanlast，含 cudnn autotune）。
 
-### 3.1 与雅江的对照
+`naive` 一行是 2026-08-24 修掉 `configure_backend` 的开关 bug 后重测的（1640ms，
+原记录 830ms）。`amp` 及之后各档本就配置 `allow_tf32: true`，标志位状态正确，
+数值无需重测；各档的**边际**倍率全部不变，只有 `tf32` 的边际和所有档的
+`vs naive` 列被修正。两次 naive 的 `loss_first → loss_last` 都是 0.579 → 0.513，
+交叉验证了改动没有改变数值语义。
+
+### 3.2 TF32 的 1.12x 是测量错误
+
+最初记录「TF32 在海淀只有 1.12x，远低于雅江的 3.10x」，并归因为模型更小、
+gradient checkpointing 压低了矩阵乘占比。**这个结论和这个解释都是错的。**
+
+解释首先自相矛盾：gradient checkpointing 会重算 forward，是**增加** matmul 工作量，
+应该放大而不是压制 TF32 的收益。
+
+真实原因是 `src/utils/accel.py:configure_backend` 漏了 else 分支，只在
+`allow_tf32=True` 时写标志位。而 PyTorch 2.13.0+cu126 的出厂默认值是：
+
+```
+torch.backends.cuda.matmul.allow_tf32   = False
+torch.backends.cudnn.allow_tf32         = True     ← 默认就是 True
+torch.set_float32_matmul_precision      = "highest"
+```
+
+`cudnn.allow_tf32` 默认为 True，所以「不设置」不等于「关闭」。`naive` 档写着
+`allow_tf32: false`，**卷积却一直在跑 TF32**。
+
+用 `scripts/bench/profile_tf32_share.py` 做算子分类 profiling（单卡、grad ckpt 开、
+fast_attention 关、fwd+bwd、batch=3、T=6），只统计 `aten::` 事件：
+
+| 算子类别 | tf32 全关 | 占比 | tf32 全开 | 加速 |
+|---|---:|---:|---:|---:|
+| conv ★ | 1168.14ms | **73.5%** | 314.59ms | **3.71x** |
+| interp | 129.08ms | 8.1% | 129.91ms | 0.99x |
+| matmul ★ | 123.79ms | 7.8% | 36.60ms | 3.39x |
+| elementwise/其他 | 93.11ms | 5.9% | 93.57ms | 1.00x |
+| norm | 52.03ms | 3.3% | 52.27ms | 1.00x |
+| datamove | 12.71ms | 0.8% | 12.80ms | 0.99x |
+| reduction | 10.00ms | 0.6% | 10.16ms | 0.98x |
+| softmax | 0.99ms | 0.1% | 0.99ms | 1.00x |
+| **kernel 合计** | **1589.84ms** | | **650.89ms** | **2.44x** |
+| 墙钟 | 1601.76ms | | 666.93ms | 2.40x |
+
+★ = TF32 可作用的类别。conv 占 73.5%，matmul 只占 7.8% —— 这个模型是**卷积主导**的，
+TF32 的收益几乎全部来自 conv。
+
+再把两个开关拆开单独测（每个 arm 一个独立进程）：
+
+| arm | matmul TF32 | conv TF32 | conv | matmul | kernel 合计 | 墙钟 | vs 全关 |
+|---|---|---|---:|---:|---:|---:|---:|
+| tf32_off | off | off | 1168.35 | 123.78 | 1590.05 | 1599.83 | 1.00x |
+| matmul_only | **on** | off | 1169.55 | 36.22 | 1503.58 | 1520.78 | 1.06x |
+| conv_only | off | **on** | 312.57 | 124.73 | 736.39 | 747.16 | 2.16x |
+| tf32_on | on | on | 313.16 | 36.43 | 648.65 | 665.03 | **2.45x** |
+
+阶梯里的 `naive` 实际等于 `conv_only`，`tf32` 档等于 `tf32_on`，比值
+`736.39 / 648.65 = 1.135x` —— 与阶梯实测的 1.122x、以及单卡真实 `train.py`
+复测的 1.13x 全部吻合。**1.12x 是一个被污染基线的真实差值，不是 TF32 的收益。**
+
+**海淀结构上 TF32 的真实收益是 2.45x（kernel）/ 2.40x（墙钟）**，8 卡阶梯实测
+2.216x（1640 → 740ms，含 DDP 通信摊薄）。
+
+修法是两个标志位始终显式写 True/False，并让 `set_float32_matmul_precision`
+跟随（`"highest"` 才是真 fp32）。已修，见 `src/utils/accel.py`。
+
+### 3.3 与雅江的对照
 
 | 项目 | 雅江倍率 | 海淀倍率 | 说明 |
 |---|---:|---:|---|
-| TF32 | 3.10x | **1.12x** | 海淀模型更小且基线开着 checkpoint，TF32 可作用空间小 |
+| TF32 | 3.10x | **2.22x** | 同一量级；剩余差距来自口径（见下） |
 | AMP (bf16) | 1.30x | 1.19x | 量级接近 |
 | SDPA | 1.038x | 1.016x | 量级接近；主要价值在显存而非速度 |
 | compile | 1.32x | **1.41x** | 海淀更高；但 mode 只能用 default，见 §4.3 |
 | 关闭 checkpoint | 1.208x | 1.220x | 高度一致 |
 
-TF32 的巨大差异是本阶段最重要的发现：**加速手段的收益依赖模型结构，不能跨仓库平移倍率。**
-由于要求「模型结构以海淀为准」，只能接受这个较低的 TF32 收益。
+雅江的 `scripts/bench_naive_ddp.py` 一开始就把两个标志位都显式写了，并带 else 分支：
+
+```python
+torch.backends.cuda.matmul.allow_tf32 = arm["tf32"]
+torch.backends.cudnn.allow_tf32 = arm["tf32"]
+if not arm["tf32"]:
+    torch.set_float32_matmul_precision("highest")
+else:
+    torch.set_float32_matmul_precision("high")
+```
+
+所以他们的 naive 档卷积 TF32 是真关的，量到的是完整倍率。修正后 2.22x（8 卡）
+/ 2.45x（单卡）vs 3.10x 属同一量级，剩余差距来自结构与口径差异
+（batch 4 vs 3、frames 13 vs 6、3 源 vs 5 源），不再是需要解释的异常。
+
+**这一轮真正的教训不是「倍率不能跨仓库平移」，而是：对照组必须验证它真的关掉了
+被测项。** 差异过大时应先怀疑测量，而不是先编结构性解释 —— 尤其当那个解释
+（「checkpoint 压低 matmul 占比」）本身在方向上就站不住。
 
 ## 4. torch.compile
 
@@ -144,15 +226,15 @@ backward 从 270ms 到 230ms（1.17x）。整体 step 450ms → 320ms，边际 *
 
 | arm | step p50 | sample/s | vs naive | 边际 |
 |---|---:|---:|---:|---:|
-| naive | 830ms | 28.92 | 1.00x | — |
-| tf32 | 740ms | 32.43 | 1.12x | 1.122x |
-| amp | 620ms | 38.71 | 1.34x | 1.194x |
-| sdpa | 610ms | 39.34 | 1.36x | 1.016x |
-| nockpt | 500ms | 48.00 | 1.66x | 1.220x |
-| chanlast | 450ms | 53.33 | 1.84x | 1.111x |
-| **compile (default)** | **320ms** | **75.00** | **2.59x** | **1.406x** |
+| naive | 1640ms | 14.63 | 1.00x | — |
+| tf32 | 740ms | 32.43 | 2.22x | 2.216x |
+| amp | 620ms | 38.71 | 2.65x | 1.194x |
+| sdpa | 610ms | 39.34 | 2.69x | 1.016x |
+| nockpt | 500ms | 48.00 | 3.28x | 1.220x |
+| chanlast | 450ms | 53.33 | 3.64x | 1.111x |
+| **compile (default)** | **320ms** | **75.00** | **5.13x** | **1.406x** |
 
-**净加速 2.59 倍，全局吞吐 28.92 → 75.00 sample/s。**
+**净加速 5.13 倍，全局吞吐 14.63 → 75.00 sample/s。**
 
 ## 5. 数值等价性验证
 
@@ -205,7 +287,7 @@ valid = valid | ~valid.any(dim=-1, keepdim=True)
 
 | 文件 | 改动 |
 |---|---|
-| `src/utils/accel.py` | 新增。`configure_backend` / `apply_channels_last_1x1` / `maybe_compile` / `unwrap_model` 四个函数，训练入口、Trainer、benchmark 共用 |
+| `src/utils/accel.py` | 新增。`configure_backend` / `apply_channels_last_1x1` / `maybe_compile` / `unwrap_model` 四个函数，训练入口、Trainer、benchmark 共用。`configure_backend` 已修：两个 TF32 标志位始终显式赋值，见 §3.2 |
 | `src/config.py` | `ModelConfig.fast_attention`；`TrainingConfig` 加 `allow_tf32`/`cudnn_benchmark`/`compile`/`compile_mode`/`channels_last_1x1_conv`；`DataConfig.prefetch_factor` |
 | `scripts/train/train.py` | 建模型前调 `configure_backend`；启动日志打印全部加速开关 |
 | `src/training/trainer.py` | 引入 `self.core` 持有未包装模型；`channels_last → compile → DDP` 顺序；包装顺序 assert；12 处 `self.model.module` 改为 `self.core` |
@@ -216,6 +298,7 @@ valid = valid | ~valid.any(dim=-1, keepdim=True)
 | `scripts/bench/bench_accel_ladder.py` | 新增。累加式阶梯基准 |
 | `scripts/bench/check_sdpa_equivalence.py` | 新增。SDPA 等价性验证 |
 | `scripts/bench/check_compile_checkpoint.py` | 新增。compile 下 checkpoint 存取验证 |
+| `scripts/bench/profile_tf32_share.py` | 新增。算子分类 profiling + TF32 双开关隔离，用于 §3.2 |
 
 ### 6.1 `self.core` 的必要性
 
@@ -243,7 +326,7 @@ model:
   gradient_checkpointing: false   # +1.22x，显存 8.29 → 18.39 GiB
   fast_attention: true            # 等价性 15/15 通过
 training:
-  allow_tf32: true                # +1.12x
+  allow_tf32: true                # +2.22x（8 卡）/ 2.45x（单卡），见 §3.2
   cudnn_benchmark: true
   channels_last_1x1_conv: true    # +1.11x
   amp: true                       # +1.19x（原配置已开）
@@ -253,7 +336,7 @@ training:
   compile_dynamic: false          # ⚠️ 必需，见 §4.2
 ```
 
-累计 2.59x，320ms/step，75.0 sample/s。8 卡端到端短跑已通过（`--epochs 1`，rc=0）。
+累计 5.13x，320ms/step，75.0 sample/s。8 卡端到端短跑已通过（`--epochs 1`，rc=0）。
 
 ### 7.2 尚未解决的事项
 
@@ -270,6 +353,9 @@ training:
 5. **batch size 未扫描**。关闭 checkpoint 后显存余量大，应扫 6/8/12 看端到端吞吐。
 6. **28.6% 量级的零 FLOP 数据搬运**（`STPBlock` 的 reshape/permute 链）在两个仓库
    都未处理。雅江给出的优先级是：存储与数据管线 > 修数据搬运 > 换硬件。
+7. **conv 占 kernel 时间 73.5%**（§3.2）。这个模型是卷积主导而非 attention 主导的，
+   后续加速应优先看卷积：`LearnedSpatialResampling` 里密集的 1x1 conv、per-source
+   stem 的 stride 设计。attention 侧（SDPA 1.016x、softmax 0.1%）已无空间。
 
 ## 8. 复现命令
 
@@ -290,6 +376,16 @@ CUDA_VISIBLE_DEVICES=1 /home/heyuhang/miniconda3/envs/hyh-dl/bin/python \
     --nproc_per_node=1 --master_port 29777 \
     scripts/bench/check_compile_checkpoint.py \
     --config configs/config_haidian_p10c_a800_accel.yaml
+
+# TF32 算子占比与双开关隔离（§3.2）。每个 arm 必须独立进程 —— TF32 是进程级状态。
+for arm in tf32_off matmul_only conv_only tf32_on; do
+    CUDA_VISIBLE_DEVICES=1 /home/heyuhang/miniconda3/envs/hyh-dl/bin/python \
+        scripts/bench/profile_tf32_share.py \
+        --config configs/config_haidian_p10c_a800_accel.yaml \
+        --gradient-checkpointing on --fast-attention off \
+        --arm $arm --steps 8 --warmup 3 \
+        --output bench/results_phase2/tf32_share_$arm.json
+done
 ```
 
 原始结果：`bench/results_phase2/accel_ladder.json`，各 arm 完整日志在

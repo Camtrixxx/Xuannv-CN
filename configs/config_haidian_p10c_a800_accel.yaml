@@ -35,7 +35,9 @@ model:
   fast_attention: true
 
 training:
-  # TF32 是 A800 上最大的单项收益（雅江实测 3.10x）
+  # TF32 是 A800 上最大的单项收益：海淀实测 2.22x（8 卡）/ 2.45x（单卡）。
+  # 本模型 conv 占 kernel 时间 73.5%，收益几乎全部来自 conv TF32 而非 matmul。
+  # 见 docs/TRAIN_ACCELERATION_PHASE2_COMPUTE_20260820.md §3.2
   allow_tf32: true
   cudnn_benchmark: true
   # torch.compile 必须包在 DDP 内层。
