@@ -20,10 +20,21 @@ def configure_backend(
 ) -> dict[str, bool]:
     """设置 TF32 与 cuDNN autotuner。
 
-    TF32 在 A800 上是最大的单项收益（雅江实测 3.10x），因为 Ampere 的
-    TensorCore 只有走 TF32 才会被 fp32 matmul 命中。它把 fp32 矩阵乘的
+    TF32 是 A800 上最大的单项收益（海淀单卡实测 2.45x，见
+    docs/TRAIN_ACCELERATION_PHASE2_COMPUTE_20260820.md §3.2），因为 Ampere
+    的 TensorCore 只有走 TF32 才会被 fp32 matmul/conv 命中。它把 fp32 的
     mantissa 从 23 位截到 10 位，指数范围不变——对本项目的重建/对比损失
     量级是安全的，但仍受 `training.allow_tf32` 控制以便排除变量。
+
+    ⚠️ TF32 有两个**互相独立**的开关，且默认值不同：
+
+        torch.backends.cuda.matmul.allow_tf32   默认 False
+        torch.backends.cudnn.allow_tf32         默认 True   ← 注意
+
+    因此「不设置」不等于「关闭」：只写 if 分支而漏掉 else，卷积就会一直跑
+    TF32。本函数最初就是这么错的，导致 benchmark 的 naive 对照组实际带着
+    conv TF32 在跑；本模型 conv 占 kernel 时间 73.5%，于是 TF32 的表观收益
+    从 2.45x 被压到 1.12x。两个标志位必须始终显式写 True/False。
 
     ``cudnn.benchmark`` 让 cuDNN 为每个新的卷积输入形状搜索最快算法。
     本模型的输入形状由 (batch, T, C, H, W) 决定，训练中 T 会随 month
@@ -37,17 +48,16 @@ def configure_backend(
     if device_type != "cuda":
         return applied
 
-    if allow_tf32:
-        torch.backends.cuda.matmul.allow_tf32 = True
-        torch.backends.cudnn.allow_tf32 = True
-        # set_float32_matmul_precision 覆盖 torch>=2.0 里独立于上面两个
-        # 开关的 matmul 路径（含 torch.compile 生成的 kernel）。
-        torch.set_float32_matmul_precision("high")
-        applied["allow_tf32"] = True
+    # 两个开关都显式赋值，不依赖 PyTorch 默认值（见上面的 ⚠️）。
+    torch.backends.cuda.matmul.allow_tf32 = allow_tf32
+    torch.backends.cudnn.allow_tf32 = allow_tf32
+    # set_float32_matmul_precision 覆盖 torch>=2.0 里独立于上面两个开关的
+    # matmul 路径（含 torch.compile 生成的 kernel）。"highest" 才是真 fp32。
+    torch.set_float32_matmul_precision("high" if allow_tf32 else "highest")
+    applied["allow_tf32"] = allow_tf32
 
-    if cudnn_benchmark:
-        torch.backends.cudnn.benchmark = True
-        applied["cudnn_benchmark"] = True
+    torch.backends.cudnn.benchmark = cudnn_benchmark
+    applied["cudnn_benchmark"] = cudnn_benchmark
 
     if verbose:
         print(

@@ -49,6 +49,11 @@ PYTHON = os.environ.get(
 ARMS: dict[str, dict] = {
     "naive": {
         # 同事原始代码的等效状态：无 TF32、fp32、手写 attention、开 checkpoint
+        #
+        # ⚠️ allow_tf32=False 真正生效依赖 accel.configure_backend 显式写入
+        # torch.backends.cudnn.allow_tf32=False —— 该标志位的 PyTorch 默认值是
+        # True，早期版本漏了 else 分支，导致本档卷积仍跑 TF32，把 TF32 的表观
+        # 收益从 2.22x 压到 1.12x。改动 configure_backend 时务必保持双向可控。
         "allow_tf32": False,
         "cudnn_benchmark": False,
         "amp": False,
